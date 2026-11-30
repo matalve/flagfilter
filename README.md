@@ -27,6 +27,9 @@ Flagfilter is a Cloudflare Pages app for exploring, searching, and filtering nat
 - Help and about modal (the `?` button) on search, filters, flag order and links, with clickable examples
 - Report issues to Telegram, GitHub Issues, or both
 - Floating scroll-to-top button once the page is scrolled down
+- On a phone (600px and narrower), a bar fixed to the bottom of the screen shows how many flags
+  match, jumps to them, and offers Reset while a filter or search is active. The header counter
+  is hidden there but stays the live region that announces the count to screen readers
 
 ## Local development
 

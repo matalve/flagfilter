@@ -625,6 +625,8 @@ h1 {
 .reset-filters-btn:focus-visible,
 .filter-btn:focus-visible,
 .scroll-to-top-btn:focus-visible,
+.results-bar-show:focus-visible,
+.results-bar-reset:focus-visible,
 #searchInput:focus-visible {
     outline: 3px solid rgba(30, 128, 128, 0.35);
     outline-offset: 3px;
@@ -1483,11 +1485,80 @@ h1 {
 
 .flag-counter {
     font-size: 0.9em;
-    color: var(--text-color);
-    opacity: 0.7;
-    margin-left: 10px;
+    /* Sits on the header's teal in both themes, so it takes a light tint of that
+       hue rather than the page text colour, which was dark on dark (1.8:1). */
+    color: #d7eeec;
+    font-variant-numeric: tabular-nums;
+    margin: 0 0.25rem;
     white-space: nowrap;
     flex-shrink: 0;
+}
+
+/* Phone-only; see js/results-bar.js. */
+.results-bar {
+    display: none;
+}
+
+.results-bar-show,
+.results-bar-reset {
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.results-bar-show {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 1.25rem;
+    background: var(--primary-fill);
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.results-bar-show:disabled {
+    background: var(--filter-btn-bg);
+    color: var(--text-color);
+    cursor: default;
+}
+
+.results-bar-show:disabled .icon {
+    display: none;
+}
+
+.results-bar-reset {
+    flex: 0 0 auto;
+    padding: 0 1rem;
+    background: var(--filter-btn-bg);
+    color: var(--text-color);
+}
+
+.results-bar-reset[hidden] {
+    display: none;
+}
+
+@media (hover: hover) {
+    .results-bar-show:not(:disabled):hover {
+        background: var(--header-bg);
+    }
+
+    .results-bar-reset:hover {
+        background: var(--filter-btn-hover);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .results-bar-show,
+    .results-bar-reset {
+        transition: none;
+    }
 }
 
 @media (max-width: 600px) {
@@ -1535,8 +1606,39 @@ h1 {
         display: none;
     }
 
+    /* The bar below shows the count here. The counter stays in the
+       accessibility tree, because it is the live region that announces it. */
     .flag-counter {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    /* Room for the bar under the last row of flags. */
+    .container {
+        padding-bottom: 5.5rem;
+    }
+
+    .results-bar {
+        display: flex;
+        gap: 0.5rem;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9;
+        padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+        background: var(--card-bg);
+        border-top: 1px solid var(--border-color);
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .scroll-to-top-btn {
+        right: 1rem;
+        bottom: calc(5.5rem + env(safe-area-inset-bottom));
     }
 }
 
