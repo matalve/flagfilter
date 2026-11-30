@@ -10,6 +10,7 @@ import {
 } from './util.js';
 import { t } from './translate.js';
 import { COLOR_VALUES, FILTER_GROUPS } from './filter-config.js';
+import { updateResultsBar } from './results-bar.js';
 
 // tag -> i18n key of its button label, for the values a flag carries in tags.
 // Continent is left out: it is not a tag, and a continent name in the haystack
@@ -201,4 +202,5 @@ export function updateFlagCounter(count) {
     counter.textContent = count === 1
         ? t('flag_counter_one', { count })
         : t('flag_counter_other', { count });
+    updateResultsBar(count);
 }

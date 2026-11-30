@@ -73,6 +73,7 @@
     <link rel="modulepreload" href="js/modal.js">
     <link rel="modulepreload" href="js/report.js">
     <link rel="modulepreload" href="js/scroll-to-top.js">
+    <link rel="modulepreload" href="js/results-bar.js">
     <link rel="modulepreload" href="js/language-picker.js">
     <!-- The grid is built from flaginfo.json and the English UI strings (loaded
          in every language as the fallback), and neither request is visible
@@ -209,10 +210,10 @@
                     <input type="text" id="searchInput" placeholder="Search flags by country name..." aria-label="Search flags by country name">
                     <span class="search-shortcut" aria-hidden="true">/</span>
                 </div>
+                <span id="flagCounter" class="flag-counter" role="status" aria-live="polite" aria-atomic="true">0 flags</span>
                 <button id="resetFiltersButton" class="reset-filters-btn" type="button" aria-label="Reset filters">
                     <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg> Reset
                 </button>
-                <span id="flagCounter" class="flag-counter" role="status" aria-live="polite" aria-atomic="true">0 flags</span>
             </div>
         </header>
         
@@ -358,6 +359,15 @@
             <!-- Flags will be dynamically inserted here -->
         </div>
         </main>
+    </div>
+    <div id="resultsBar" class="results-bar">
+        <button id="resultsBarShow" type="button" class="results-bar-show">
+            <span class="results-bar-label">Show 0 flags</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        </button>
+        <button id="resultsBarReset" type="button" class="results-bar-reset" aria-label="Reset filters" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg> <span class="results-bar-reset-label">Reset</span>
+        </button>
     </div>
     <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" aria-hidden="true">
         <div class="modal-content">

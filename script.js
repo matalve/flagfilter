@@ -19,6 +19,7 @@ import { FILTER_KEYS } from './js/filter-config.js';
 import { closeModal, openModal, showFlagInfoModal } from './js/modal.js';
 import { initDarkMode } from './js/theme.js';
 import { initScrollToTop } from './js/scroll-to-top.js';
+import { initResultsBar } from './js/results-bar.js';
 
 // DOM Elements
 const searchInput = document.getElementById('searchInput');
@@ -64,6 +65,7 @@ FILTER_KEYS.forEach((key) => {
 async function initApp() {
     initDarkMode();
     initScrollToTop();
+    initResultsBar();
     // Start the flag data download now so it runs alongside the translations.
     startFlagInfoRequest();
     const initialLanguage = getInitialLanguage();

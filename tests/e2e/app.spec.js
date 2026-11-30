@@ -1974,3 +1974,50 @@ test.describe('Flagfilter UI flows', () => {
     }
   });
 });
+
+test.describe('Phone results bar', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('shows the count, jumps to the results and resets', async ({ page }) => {
+    await gotoApp(page, 'en');
+    const bar = page.locator('#resultsBar');
+    const show = page.locator('#resultsBarShow');
+    const reset = page.locator('#resultsBarReset');
+
+    await expect(bar).toBeVisible();
+    await expect(show).toHaveText('Show 254 flags');
+    await expect(reset).toBeHidden();
+
+    // The header counter stays the live region on a phone, just not on screen.
+    await expect(page.locator('#flagCounter')).toHaveText('Showing 254 flags');
+
+    await page.locator('.filter-btn[data-color="red"]').click();
+    const filtered = await page.locator('.flag-card').count();
+    await expect(show).toHaveText(`Show ${filtered} flags`);
+    await expect(reset).toBeVisible();
+
+    await show.click();
+    await expect(page.locator('.learn-more-btn').first()).toBeFocused();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await reset.click();
+    await expect(show).toHaveText('Show 254 flags');
+    await expect(reset).toBeHidden();
+    await expect(page.locator('.filter-btn[data-color="red"]')).not.toHaveClass(/active/);
+  });
+
+  test('says so when nothing matches, in the page language', async ({ page }) => {
+    await page.goto('/?lang=es&q=zzzzqq');
+    const show = page.locator('#resultsBarShow');
+    await expect(show).toHaveText('Ninguna bandera coincide');
+    await expect(show).toBeDisabled();
+    await expect(page.locator('#resultsBarReset')).toBeVisible();
+  });
+
+  test('is not shown on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await gotoApp(page, 'en');
+    await expect(page.locator('#resultsBar')).toBeHidden();
+    await expect(page.locator('#flagCounter')).toBeVisible();
+  });
+});
