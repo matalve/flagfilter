@@ -496,18 +496,42 @@ test.describe('Flagfilter UI flows', () => {
     await expect(page.locator('.flag-card h3')).toHaveText(['España']);
   });
 
-  test('search cannot match across field boundaries', async ({ page }) => {
-    // "spain es" would match Spain if the name field flowed into the code
-    // field; with sentinel-separated haystack fields it finds nothing. See #151.
-    await page.locator('#searchInput').fill('spain es');
-    await expect(page.locator('.flag-card')).toHaveCount(0);
-    await expect(page.locator('.no-results')).toBeVisible();
+  test('search matches every word, each in any field', async ({ page }) => {
+    // "red" and "star" are separate tags, so as one phrase they matched no
+    // flag. Each word now has to appear somewhere, and the box gives the same
+    // flags as ?q=red star, which reads the words as the two filters.
+    await gotoApp(page, 'en', 'red star');
+    await expect(page.locator('.filter-btn[data-symbol="star"]')).toHaveClass(/active/);
+    const filtered = await page.locator('.flag-card h3').allTextContents();
+    expect(filtered).toContain('Vietnam');
+    expect(filtered).not.toContain('Canada');
+
+    await gotoApp(page);
+    await page.locator('#searchInput').fill('red star');
+    await expect(page.locator('.flag-card h3')).toHaveText(filtered);
   });
 
-  test('Spanish UI search cannot match across the translated and base name', async ({ page }) => {
-    // "espana spain" spans the localized-name and base-name fields. See #151.
+  test('search keeps a phrase that matches whole', async ({ page }) => {
+    // Word by word, South Sudan would join: "south" in its name, "africa" in
+    // its pan-african tag. The phrase matches, so only the country is shown.
+    await page.locator('#searchInput').fill('south africa');
+    await expect(page.locator('.flag-card h3')).toHaveText(['South Africa']);
+  });
+
+  test('search words may come from different fields', async ({ page }) => {
+    // Name + code. Before word matching this found nothing (#151 pinned that).
+    await page.locator('#searchInput').fill('spain es');
+    await expect(page.locator('.flag-card h3')).toHaveText(['Spain']);
+  });
+
+  test('Spanish UI search words may mix the translated and base name', async ({ page }) => {
     await gotoApp(page, 'es');
     await page.locator('#searchInput').fill('espana spain');
+    await expect(page.locator('.flag-card h3')).toHaveText(['España']);
+  });
+
+  test('search with a word no flag has shows the no-results message', async ({ page }) => {
+    await page.locator('#searchInput').fill('red zzzznomatch');
     await expect(page.locator('.flag-card')).toHaveCount(0);
     await expect(page.locator('.no-results')).toBeVisible();
   });

@@ -79,7 +79,7 @@
   "family_nordic": "Nordic",
   "help_and_about": "Help and about",
   "help_search_heading": "Search",
-  "help_search_text": "Type a country name, in English or the page language, or another name it goes by, such as “burma” or “usa”. Words like “star” or “cross” find the flags that carry them.",
+  "help_search_text": "Type a country name, in English or the page language, or another name it goes by, such as “burma” or “usa”. Words like “star” or “cross” find the flags that carry them. Several words narrow the list: “blue star” finds the blue flags with a star.",
   "help_filter_heading": "Filter",
   "help_filter_text": "Click the buttons to narrow the list. Every active filter must match: red and blue together shows flags with both colors. A greyed-out button would leave no flags. Reset clears everything.",
   "help_examples_label": "Try an example:",

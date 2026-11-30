@@ -94,12 +94,28 @@ export function createEmptyFilters() {
     return Object.fromEntries(FILTER_GROUPS.map((group) => [group.key, new Set()]));
 }
 
-function matchesSearchTerm(flag, normalizedTerm) {
-    // The term is normalized once per filter pass, not once per flag comparison.
-    // An empty normalized term here means the input only contained characters
-    // the normalization strips (e.g. punctuation) and matches nothing; a truly
-    // empty search is handled by applyFilters and shows all flags.
-    return normalizedTerm !== '' && flag.searchText.includes(normalizedTerm);
+// The search box matches the whole text as a phrase first, so a name like
+// "south africa" finds that country and not also South Sudan, whose tags happen
+// to hold "africa". Only when the phrase finds nothing does every word have to
+// appear on its own, anywhere in the haystack: "red star" finds the red flags
+// with a star, though "red" and "star" are separate tags. That mirrors ?q=,
+// where a flag name wins over the filters inside it. An empty normalized text
+// means the input only contained characters the normalization strips (e.g.
+// punctuation) and matches nothing; a truly empty search is handled by
+// applyFilters and shows all flags. See #151 for why a phrase cannot span fields.
+function searchFlags(flags, search) {
+    const phrase = normalizeQueryValue(search);
+    if (phrase === '') {
+        return [];
+    }
+
+    const phraseMatches = flags.filter((flag) => flag.searchText.includes(phrase));
+    if (phraseMatches.length > 0 || !phrase.includes(' ')) {
+        return phraseMatches;
+    }
+
+    const words = phrase.split(' ');
+    return flags.filter((flag) => words.every((word) => flag.searchText.includes(word)));
 }
 
 // ?q= carries the whole filter state: active values in config order, then the
@@ -229,12 +245,9 @@ export function debounceSearch(query) {
 // Compute the result set from state, then render everything that depends on
 // it: the grid, the buttons and the URL.
 export function applyFilters() {
-    // Normalize once per filter pass instead of once per flag (see matchesSearchTerm).
-    const normalizedTerm = normalizeQueryValue(state.search);
-
     let results = state.search.trim() === ''
         ? [...state.flags]
-        : state.flags.filter((flag) => matchesSearchTerm(flag, normalizedTerm));
+        : searchFlags(state.flags, state.search);
 
     // Every active value must match (see filter-config.js). Flag family reads a
     // curated tag rather than the colour set: a flag carrying red, black, white
