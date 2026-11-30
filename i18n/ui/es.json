@@ -106,6 +106,8 @@
   "results_bar_show_one": "Ver {count} bandera",
   "results_bar_show_other": "Ver {count} banderas",
   "results_bar_none": "Ninguna bandera coincide",
+  "active_filters_aria": "Filtros activos",
+  "remove_filter_aria": "Quitar filtro: {label}",
   "no_information_available": "No hay información disponible.",
   "no_fun_facts_available": "No hay curiosidades disponibles.",
   "adopted_label": "Adoptada",

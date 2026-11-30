@@ -2021,3 +2021,53 @@ test.describe('Phone results bar', () => {
     await expect(page.locator('#flagCounter')).toBeVisible();
   });
 });
+
+test.describe('Active filter chips', () => {
+  test('show every active filter and remove one per click', async ({ page }) => {
+    await gotoApp(page, 'en', 'red star africa');
+    const chips = page.locator('#activeFilters .active-filter-chip');
+
+    // Config order, not the order of the link.
+    await expect(chips).toHaveText(['Red', 'Africa', 'Star']);
+    await expect(chips.nth(2)).toHaveAttribute('aria-label', 'Remove filter: Star');
+
+    // The link turned on values inside "More filters", so that section opens.
+    await expect(page.locator('.filter-section[data-section-id="more"]')).not.toHaveClass(/collapsed/);
+
+    await chips.nth(1).click();
+    await expect(chips).toHaveText(['Red', 'Star']);
+    await expect(page.locator('.filter-btn[data-continent="africa"]')).not.toHaveClass(/active/);
+    await expect.poll(async () => new URL(page.url()).searchParams.get('q')).toBe('red star');
+  });
+
+  test('follow the filter buttons and the page language', async ({ page }) => {
+    await gotoApp(page, 'es');
+    const list = page.locator('#activeFilters');
+    await expect(list).toBeHidden();
+
+    await page.locator('.filter-btn[data-color="blue"]').click();
+    await expect(list).toBeVisible();
+    await expect(list).toHaveAttribute('aria-label', 'Filtros activos');
+    await expect(list.locator('.active-filter-chip')).toHaveText(['Azul']);
+
+    // A click does not open or close any section; only links do.
+    await expect(page.locator('.filter-section[data-section-id="more"]')).toHaveClass(/collapsed/);
+
+    await page.locator('#resetFiltersButton').click();
+    await expect(list).toBeHidden();
+  });
+
+  test('keep keyboard focus in the row as chips are removed', async ({ page }) => {
+    await gotoApp(page, 'en', 'red star');
+    const chips = page.locator('#activeFilters .active-filter-chip');
+
+    await chips.first().focus();
+    await page.keyboard.press('Enter');
+    await expect(chips).toHaveText(['Star']);
+    await expect(chips.first()).toBeFocused();
+
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#activeFilters')).toBeHidden();
+    await expect(page.locator('#searchInput')).toBeFocused();
+  });
+});

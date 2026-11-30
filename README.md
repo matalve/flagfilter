@@ -22,6 +22,8 @@ Flagfilter is a Cloudflare Pages app for exploring, searching, and filtering nat
   the list even when they are separate tags: `blue star` finds the blue flags with a star, while a
   phrase that matches as typed stays one phrase (`south africa` does not also find South Sudan)
 - Filter by color and other visual attributes
+- Active filters shown as removable chips under the search box, so a value turned on inside the
+  collapsed "More filters" section, or by a link, stays visible
 - Flag detail modal with inline related-flag links, and a collapsed list of the flag's filter tags and search words
 - English and Spanish UI
 - Help and about modal (the `?` button) on search, filters, flag order and links, with clickable examples
@@ -113,6 +115,7 @@ URL query behavior:
 
 - `?q=...` can prefill the search field on load
 - recognized filter terms such as `red`, `europe`, or `cross` activate the matching filter buttons
+  and open the filter section they sit in, for that visit only
 - so do the button labels of the current UI language (`?lang=es&q=estrella` is the Star filter);
   the URL is rewritten with the English values, so a shared link works in every language
 - a run of words that spells a whole flag name stays search text: `cabo verde` finds Cape Verde

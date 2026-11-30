@@ -791,40 +791,49 @@ h1 {
     border-radius: 50%;
 }
 
-.color-filters .filter-btn[data-color="red"]::before {
+.color-filters .filter-btn[data-color="red"]::before,
+.active-filter-chip[data-color="red"]::before {
     background-color: #e74c3c;
 }
 
-.color-filters .filter-btn[data-color="blue"]::before {
+.color-filters .filter-btn[data-color="blue"]::before,
+.active-filter-chip[data-color="blue"]::before {
     background-color: #3498db;
 }
 
-.color-filters .filter-btn[data-color="green"]::before {
+.color-filters .filter-btn[data-color="green"]::before,
+.active-filter-chip[data-color="green"]::before {
     background-color: #2ecc71;
 }
 
-.color-filters .filter-btn[data-color="yellow"]::before {
+.color-filters .filter-btn[data-color="yellow"]::before,
+.active-filter-chip[data-color="yellow"]::before {
     background-color: #f1c40f;
 }
 
-.color-filters .filter-btn[data-color="white"]::before {
+.color-filters .filter-btn[data-color="white"]::before,
+.active-filter-chip[data-color="white"]::before {
     background-color: #ecf0f1;
     border: 1px solid #ddd;
 }
 
-.color-filters .filter-btn[data-color="black"]::before {
+.color-filters .filter-btn[data-color="black"]::before,
+.active-filter-chip[data-color="black"]::before {
     background-color: #2c3e50;
 }
 
-.color-filters .filter-btn[data-color="brown"]::before {
+.color-filters .filter-btn[data-color="brown"]::before,
+.active-filter-chip[data-color="brown"]::before {
     background-color: #8b5a2b;
 }
 
-.color-filters .filter-btn[data-color="purple"]::before {
+.color-filters .filter-btn[data-color="purple"]::before,
+.active-filter-chip[data-color="purple"]::before {
     background-color: #9b59b6;
 }
 
-.color-filters .filter-btn[data-color="orange"]::before {
+.color-filters .filter-btn[data-color="orange"]::before,
+.active-filter-chip[data-color="orange"]::before {
     background-color: #e67e22;
 }
 
@@ -1492,6 +1501,81 @@ h1 {
     margin: 0 0.25rem;
     white-space: nowrap;
     flex-shrink: 0;
+}
+
+/* Active filters, under the search box and in its column; see
+   js/active-filters.js. Light chips on the header's teal, tinted from it. */
+.active-filters {
+    list-style: none;
+    max-width: 720px;
+    margin: 0.75rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.active-filters[hidden] {
+    display: none;
+}
+
+.active-filter-chip {
+    position: relative;
+    height: 36px;
+    padding: 0 0.625rem 0 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: #d7eeec;
+    color: #0f4f4f;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Colour chips carry the same dot as their button. */
+.active-filter-chip[data-color]::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* 36px drawn, 44px to a finger: the hit area reaches into half of the gap on
+   each side, so neighbouring chips never overlap. */
+.active-filter-chip::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+}
+
+.active-filter-chip .icon {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.75;
+}
+
+.active-filter-chip:hover {
+    background: #ffffff;
+}
+
+.active-filter-chip:hover .icon {
+    opacity: 1;
+}
+
+.active-filter-chip:focus-visible {
+    outline: 3px solid #d7eeec;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .active-filter-chip {
+        transition: none;
+    }
 }
 
 /* Phone-only; see js/results-bar.js. */
