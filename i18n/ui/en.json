@@ -106,6 +106,8 @@
   "results_bar_show_one": "Show {count} flag",
   "results_bar_show_other": "Show {count} flags",
   "results_bar_none": "No flags match",
+  "active_filters_aria": "Active filters",
+  "remove_filter_aria": "Remove filter: {label}",
   "no_information_available": "No information available.",
   "no_fun_facts_available": "No fun facts available.",
   "adopted_label": "Adopted",

@@ -10,6 +10,7 @@ import {
 } from './util.js';
 import { renderFlagGrid } from './flags.js';
 import { FILTER_GROUPS, flagHasValue } from './filter-config.js';
+import { renderActiveFilters } from './active-filters.js';
 
 // Looked up on demand rather than captured at import time. A module that grabs
 // DOM nodes while it is being imported can only ever be loaded into a browser
@@ -212,6 +213,19 @@ function setStateFromQuery(rawQuery) {
 export function applyQueryAsFilterState(rawQuery) {
     setStateFromQuery(rawQuery);
     applyFilters();
+    revealSectionsWithActiveFilters();
+}
+
+// A link that turns on a value inside a collapsed section opens that section,
+// so the reader sees the pressed button it landed on. Not saved: this follows
+// the link, not a choice of the reader's, and the next visit starts as before.
+function revealSectionsWithActiveFilters() {
+    document.querySelectorAll('.filter-section.collapsed').forEach((section) => {
+        if (section.querySelector('.filter-btn.active')) {
+            section.classList.remove('collapsed');
+            syncFilterSectionState(section);
+        }
+    });
 }
 
 export function applyInitialQueryFromUrl() {
@@ -225,6 +239,7 @@ export function applyInitialQueryFromUrl() {
     // paint (and the eager / high-priority LCP image) reflects the real above-the-fold
     // flag instead of the unfiltered list. See PR #115.
     applyFilters();
+    revealSectionsWithActiveFilters();
 }
 
 // Search is debounced so typing does not trigger a filter pass plus grid render
@@ -264,6 +279,7 @@ export function applyFilters() {
     state.filteredFlags = results;
     renderFlagGrid();
     renderFilterButtons(results);
+    renderActiveFilters();
     syncQueryParamFromState();
 }
 
