@@ -63,12 +63,13 @@ export function rebuildFlags() {
         const colors = COLOR_VALUES.filter((color) => tags.includes(color));
 
         // Precompute one normalized search haystack per flag (localized name +
-        // English base name + code + tags + aliases), so matchesSearchTerm becomes
-        // a single includes() that folds diacritics and works regardless of UI
+        // English base name + code + tags + aliases), so a search phrase or word
+        // is a single includes() that folds diacritics and works regardless of UI
         // language. Each field is normalized separately and joined with a NUL
-        // sentinel that the query normalization always strips, so a search term
-        // can never match across a field boundary (e.g. "spain es"). See #144
-        // and #151. Aliases are the spellings the name does not give you —
+        // sentinel that the query normalization always strips, so a phrase can
+        // never match across a field boundary (e.g. "spain es"); searchFlags then
+        // tries the words one by one. See #144 and #151. Aliases are the
+        // spellings the name does not give you —
         // "burma", "usa", "great britain" — and the search-only keywords of #184.
         // Tag labels are the button texts in the UI language (#221).
         const searchText = [info.name || '', baseInfo.name || '', code, ...tags, ...localizedTagLabels(tags), ...(info.aliases || [])]

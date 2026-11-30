@@ -79,7 +79,7 @@
   "family_nordic": "Nórdica",
   "help_and_about": "Ayuda e información",
   "help_search_heading": "Buscar",
-  "help_search_text": "Escribe el nombre de un país, en español o en inglés, u otro nombre en inglés por el que se conozca, como «burma» o «usa». Palabras como «estrella» o «cruz» encuentran las banderas que las llevan.",
+  "help_search_text": "Escribe el nombre de un país, en español o en inglés, u otro nombre en inglés por el que se conozca, como «burma» o «usa». Palabras como «estrella» o «cruz» encuentran las banderas que las llevan. Varias palabras acotan la lista: «estrella azul» encuentra las banderas azules con una estrella.",
   "help_filter_heading": "Filtrar",
   "help_filter_text": "Pulsa los botones para acotar la lista. Todos los filtros activos deben cumplirse: rojo y azul juntos muestran banderas con ambos colores. Un botón en gris no dejaría ninguna bandera. Reiniciar lo borra todo.",
   "help_examples_label": "Prueba un ejemplo:",
