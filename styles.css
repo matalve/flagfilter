@@ -539,15 +539,18 @@ main {
         grid-template-columns: 320px minmax(0, 1fr);
     }
 
-    /* The key stays in reach while the plate scrolls. */
-    .filters {
+}
+
+/* The key stays in reach while the plate scrolls, but only while it is short
+   enough to fit: with "More filters" closed. It used to scroll inside a
+   viewport-high box with overscroll contained, so a wheel over the key ran
+   that box to its end and never moved the page, and the bottom of the key
+   (Flag family) sat below the fold out of reach. Open, the key scrolls with the
+   page like everything else. Browsers without :has() simply never stick. */
+@media (min-width: 1024px) and (min-height: 640px) {
+    .filters:not(:has(.filter-section[data-section-id="more"]:not(.collapsed))) {
         position: sticky;
         top: var(--s-4);
-        max-height: calc(100vh - 2rem);
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-        scrollbar-color: var(--seam-strong) transparent;
     }
 }
 

@@ -2097,3 +2097,28 @@ test.describe('Field marks', () => {
     await expect(page.locator('.flag-card .flag-marks')).toHaveAttribute('aria-label', 'Rasgos');
   });
 });
+
+test.describe('The key on a wide screen', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('scrolling over an open key reaches the end of it', async ({ page }) => {
+    // The key used to scroll inside its own viewport-high box with overscroll
+    // contained: a wheel over it ran that box to its end and never moved the
+    // page, so Flag family stayed below the fold.
+    await gotoApp(page, 'en', 'ghana');
+    await page.locator('.filter-section[data-section-id="more"] .filter-header').click();
+
+    const key = await page.locator('.filters').boundingBox();
+    await page.mouse.move(key.x + key.width / 2, 600);
+    for (let i = 0; i < 20; i += 1) {
+      await page.mouse.wheel(0, 300);
+    }
+    await expect(page.locator('.filter-btn[data-family="nordic"]')).toBeInViewport({ ratio: 1 });
+  });
+
+  test('a closed key stays in view while the flags scroll', async ({ page }) => {
+    await gotoApp(page, 'en');
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await expect(page.locator('.filter-section[data-section-id="color"]')).toBeInViewport();
+  });
+});
