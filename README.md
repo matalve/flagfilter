@@ -22,6 +22,8 @@ Flagfilter is a Cloudflare Pages app for exploring, searching, and filtering nat
   the list even when they are separate tags: `blue star` finds the blue flags with a star, while a
   phrase that matches as typed stays one phrase (`south africa` does not also find South Sudan)
 - Filter by color and other visual attributes
+- Field marks under each flag: up to three of its patterns, symbols and other marks that the key
+  has not ticked yet, so the next thing to look for is in view
 - Active filters shown as removable chips under the search box, so a value turned on inside the
   collapsed "More filters" section, or by a link, stays visible
 - Flag detail modal with inline related-flag links, and a collapsed list of the flag's filter tags and search words
