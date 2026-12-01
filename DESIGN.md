@@ -66,41 +66,41 @@ colors:
   swatch-orange: "#e8771e"
 typography:
   display:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "1.6rem"
     fontWeight: 600
     lineHeight: 1.2
   title:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.3
   body:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   key-mark:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "0.9rem"
     fontWeight: 400
     lineHeight: 1.2
   label:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "0.8rem"
     fontWeight: 600
     letterSpacing: "0.08em"
   field-mark:
-    fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    letterSpacing: "0.05em"
+    fontFamily: "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 400
+    lineHeight: 1.4
 rounded:
   control: "4px"
   plate: "6px"
@@ -158,7 +158,7 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.title}"
   field-mark:
-    textColor: "{colors.mark-drawing}"
+    textColor: "{colors.mark-text}"
     typography: "{typography.field-mark}"
   field-mark-match:
     textColor: "{colors.ink}"
@@ -215,7 +215,7 @@ The world refuses the category's teal-card catalogue with pill chips and "Learn 
 - Flags are the only saturated colour; colour swatches are fixed flag-like hues.
 - Hairline seams instead of shadows; shadows only on what floats.
 - Two radii (4px controls, 6px plates); nothing is a pill.
-- One typeface, Fira Sans, with tracked uppercase for marks and true italic for alternate names.
+- One typeface, Libre Franklin, with tracked uppercase for key labels and true italic for alternate names.
 - Patterns and symbols drawn as one-stroke icons; every other mark is a word.
 
 ## Colors
@@ -255,9 +255,9 @@ The nine colour marks carry fixed, flag-like hues (swatch-red through swatch-ora
 
 ## Typography
 
-**Body Font:** Fira Sans (with system-ui, -apple-system, Segoe UI, sans-serif). Loaded from Google Fonts at 400, 500, 600 and 400 italic; in production Cloudflare Fonts serves it same-origin. 404.html loads nothing off-origin and falls back to the system sans by necessity.
+**Body Font:** Libre Franklin (with system-ui, -apple-system, Segoe UI, sans-serif). Loaded from Google Fonts as one variable file covering 400 to 600 (28 KiB for the latin subset) and one 400 italic (16 KiB), measured 2026-12-01; in production Cloudflare Fonts serves it same-origin. 404.html loads nothing off-origin and falls back to the system sans by necessity.
 
-**Character:** One humanist sans with a technical edge, legible at small sizes and in tracked capitals, so a single family can carry the wordmark, the specimen names and the mark labels without a display face.
+**Character:** A classic American gothic, warm and plain, with the signage-and-field-guide lineage of Franklin Gothic; legible at small sizes and in tracked capitals, so a single family can carry the wordmark, the specimen names and the mark labels without a display face. Its true italic carries alternate names.
 
 ### Hierarchy
 - **Display** (600, 1.75rem, 1.1, -0.01em): the Flagfilter wordmark in the band only; 1.5rem at 600px and below.
@@ -266,14 +266,14 @@ The nine colour marks carry fixed, flag-like hues (swatch-red through swatch-ora
 - **Body** (400, 1rem, 1.5): prose in modals, capped at 68ch; the search field.
 - **Key mark** (400, 0.9rem, 1.2): the words on key buttons; chips use 500 at 0.875rem.
 - **Label** (600, 0.8rem, 0.08em tracking, uppercase): the key's section headings ("Filter by color", "More filters") and help headings; sub-group headings use 0.06em in muted ink, as do the species page's 0.75rem term labels.
-- **Field mark** (500, 0.75rem, 0.05em tracking, uppercase): the line of marks under each flag.
+- **Field mark** (400, 0.8rem, 1.4, sentence case): the line of marks under each flag; ticked marks at 500 in ink. They annotate the flag, so they stay quieter than its name.
 
 Counts use tabular figures (the flag counter and the results bar). Alternate names in the species page are set in true italic (0.9rem).
 
 ### Named Rules
-**The Tracked Capitals Rule.** Marks and key labels are set in tracked uppercase as a cited stand-in for small caps: the Google Fonts subset of Fira Sans is not guaranteed to carry `smcp`, and synthesized small caps are worse. If a font with real small caps is ever loaded, switch; never fake them.
+**The Tracked Capitals Rule.** Key labels and section headings are set in tracked uppercase as a cited stand-in for small caps, since the Google Fonts subset is not guaranteed to carry `smcp` and synthesized small caps are worse. Field marks under the flags are not labels and stay in sentence case. If a font with real small caps is ever loaded, switch; never fake them.
 
-**The One Family Rule.** Fira Sans is the only typeface. Hierarchy comes from size, weight (400 to 600) and tracking, not from a second family.
+**The One Family Rule.** Libre Franklin is the only typeface. Hierarchy comes from size, weight (400 to 600) and tracking, not from a second family.
 
 ## Layout
 
@@ -336,7 +336,7 @@ The band is the only navigation: the wordmark doubles as a reset control, then l
 The plate's specimen. A 3:2 recess with the flag fitted whole by `contain`, 4px corners; the name below in Title; the field marks below that. The whole cell is the button: an invisible hit area laid 6px past the cell with a 6px radius opens the species page. The cell answers a pointer: on hover-capable devices the flag lifts 4px, scales to 1.02, takes the lift shadow and sharpens slightly (saturate 1.08, contrast 1.03) over 0.2s on an ease-out curve, and the name turns guide green; keyboard focus gives the same lift. A press sets it back down (1px, 0.99, no shadow, 0.08s). Key marks, chips and the results button give 1px under a press. Reduced motion removes every transform.
 
 ### Field marks (signature)
-The line of tracked capitals under each flag. Ticked marks come first, in ink at 600; then the flag's own unticked marks in mark sage at 500; four in all, except that a flag always keeps two of its own marks, so with three or more ticked the line runs longer rather than repeating the chips. With nothing ticked the line shows the flag's first four marks, so the next mark to look for is in front of the visitor.
+The line of marks under each flag, in sentence case at 0.8rem. Ticked marks come first, in ink at 500; then the flag's own unticked marks in mark sage at 400; four in all, except that a flag always keeps two of its own marks, so with three or more ticked the line runs longer rather than repeating the chips. With nothing ticked the line shows the flag's first four marks, so the next mark to look for is in front of the visitor.
 
 ### Results bar (phone)
 Fixed to the bottom at 600px and below, on plate white over a seam: a full-width "Show N flags" button in band green with tabular figures, and a labelled outline Reset when filters are active. Disabled (no results) it falls back to mark ground and muted ink.
@@ -355,7 +355,7 @@ The species page and the help page: plate white, seam edge, 6px, float shadow, 3
 - **Do** divide with 1px seams; reserve the float shadow for menus and modals.
 - **Do** use 4px for controls and 6px for plates; 2px only for miniature samples.
 - **Do** draw new pattern or symbol marks as one-stroke 24px icons (1.6 stroke, round caps and joins, `#i-pat-*` / `#i-sym-*` in the inline sprite); give other mark groups words.
-- **Do** set marks and key labels in tracked uppercase, alternate names in true italic, and counts in tabular figures.
+- **Do** set key labels in tracked uppercase, field marks in sentence case, alternate names in true italic, and counts in tabular figures.
 - **Do** make a whole specimen cell the hit area rather than adding a button inside it.
 - **Do** keep the 3:2 cell with `contain` so no flag is cropped.
 

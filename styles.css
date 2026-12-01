@@ -54,7 +54,7 @@
     --s-5: 1.5rem;
     --s-6: 2rem;
     --s-7: 3rem;
-    --font: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 .dark-mode {
@@ -864,20 +864,19 @@ main {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--s-3);
-    /* Tracked capitals rather than true small caps: the Google Fonts subset of
-       Fira Sans is not guaranteed to carry smcp, and faked small caps are worse. */
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    gap: 0 0.6rem;
+    /* Words in sentence case at body weight: the marks annotate the flag, they
+       do not label it, so they stay quieter than the name above them. */
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.4;
     color: var(--mark-text);
 }
 
 /* The marks the visitor ticked, pointed at first and in ink. */
 .flag-marks .is-match {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 /* The whole cell opens the species page. The button is the cell's hit area,
