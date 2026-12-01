@@ -924,8 +924,10 @@ test.describe('Flagfilter UI flows', () => {
 
     expect(displays.length).toBeGreaterThan(1);
     displays.forEach(({ className, display }) => {
-      // Continent keeps the grid from the shared rule; everything else is flex.
-      expect(display, className).toBe(className.includes('continent') ? 'grid' : 'flex');
+      // Continent, pattern and symbol are grids (the drawn marks need even
+      // columns); everything else is flex.
+      const grid = ['continent', 'pattern', 'symbol'].some((key) => className.includes(key));
+      expect(display, className).toBe(grid ? 'grid' : 'flex');
     });
   });
 
@@ -1281,12 +1283,13 @@ test.describe('Flagfilter UI flows', () => {
   test('renders icons as inline SVG, not Font Awesome', async ({ page }) => {
     await expect(page.locator('link[href*="font-awesome"]')).toHaveCount(0);
     await expect(page.locator('i.fas')).toHaveCount(0);
-    // Sprite symbols exist and buttons reference them, including the chosen swaps.
-    await expect(page.locator('svg symbol#i-hippo')).toHaveCount(1);
-    await expect(page.locator('.filter-btn[data-continent="africa"] use')).toHaveAttribute('href', '#i-hippo');
-    await expect(page.locator('.filter-btn[data-continent="southAmerica"] use')).toHaveAttribute('href', '#i-frog');
-    await expect(page.locator('.filter-btn[data-ideology="buddhism"] use')).toHaveAttribute('href', '#i-dharmachakra');
-    await expect(page.locator('.filter-btn[data-ideology="hinduism"] use')).toHaveAttribute('href', '#i-om');
+    // Patterns and symbols are drawn: the drawing is the information. The other
+    // groups are words, so continents carry no picture of their own.
+    await expect(page.locator('svg symbol#i-pat-cross')).toHaveCount(1);
+    await expect(page.locator('.filter-btn[data-pattern="cross"] use')).toHaveAttribute('href', '#i-pat-cross');
+    await expect(page.locator('.filter-btn[data-symbol="star"] use')).toHaveAttribute('href', '#i-sym-star');
+    await expect(page.locator('.filter-btn[data-continent="africa"] svg')).toHaveCount(0);
+    await expect(page.locator('.filter-btn[data-ideology="buddhism"] svg')).toHaveCount(0);
   });
 
   test('dark mode toggle still works with inline-SVG icons', async ({ page }) => {
@@ -1363,8 +1366,9 @@ test.describe('Flagfilter UI flows', () => {
 
   test('filter and reset icons stay inline SVG after a language switch', async ({ page }) => {
     await switchToSpanish(page);
-    // setButtonLabel re-attaches the SVG icon
-    await expect(page.locator('.filter-btn[data-continent="africa"] use')).toHaveAttribute('href', '#i-hippo');
+    // setButtonLabel re-attaches the SVG icon, and gives icon-less buttons a label element too
+    await expect(page.locator('.filter-btn[data-pattern="cross"] use')).toHaveAttribute('href', '#i-pat-cross');
+    await expect(page.locator('.filter-btn[data-continent="africa"] .filter-label')).toHaveText('África');
     // applyStaticTranslations rebuilds the reset button's inner HTML with the SVG icon
     await expect(page.locator('#resetFiltersButton svg.icon use')).toHaveAttribute('href', '#i-rotate-left');
   });
@@ -2069,5 +2073,52 @@ test.describe('Active filter chips', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#activeFilters')).toBeHidden();
     await expect(page.locator('#searchInput')).toBeFocused();
+  });
+});
+
+test.describe('Field marks', () => {
+  test('name the marks a flag carries that the key has not ticked', async ({ page }) => {
+    await gotoApp(page, 'en', 'ghana');
+    const marks = page.locator('.flag-card .flag-marks li');
+    await expect(marks).toHaveText(['Horizontal', 'Star', 'Pan-African']);
+    await expect(page.locator('.flag-card .flag-marks')).toHaveAttribute('aria-label', 'Field marks');
+
+    await page.locator('.filter-section[data-section-id="more"] .filter-header').click();
+    await page.locator('.filter-btn[data-symbol="star"]').click();
+    // The ticked mark comes first, set apart, then the flag's own.
+    await expect(marks).toHaveText(['Star', 'Horizontal', 'Pan-African']);
+    await expect(marks.first()).toHaveClass(/is-match/);
+    await expect(marks.nth(1)).not.toHaveClass(/is-match/);
+  });
+
+  test('follow the page language', async ({ page }) => {
+    await gotoApp(page, 'es', 'ghana');
+    await expect(page.locator('.flag-card .flag-marks li').first()).toHaveText('Horizontal');
+    await expect(page.locator('.flag-card .flag-marks')).toHaveAttribute('aria-label', 'Rasgos');
+  });
+});
+
+test.describe('The key on a wide screen', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('scrolling over an open key reaches the end of it', async ({ page }) => {
+    // The key used to scroll inside its own viewport-high box with overscroll
+    // contained: a wheel over it ran that box to its end and never moved the
+    // page, so Flag family stayed below the fold.
+    await gotoApp(page, 'en', 'ghana');
+    await page.locator('.filter-section[data-section-id="more"] .filter-header').click();
+
+    const key = await page.locator('.filters').boundingBox();
+    await page.mouse.move(key.x + key.width / 2, 600);
+    for (let i = 0; i < 20; i += 1) {
+      await page.mouse.wheel(0, 300);
+    }
+    await expect(page.locator('.filter-btn[data-family="nordic"]')).toBeInViewport({ ratio: 1 });
+  });
+
+  test('a closed key stays in view while the flags scroll', async ({ page }) => {
+    await gotoApp(page, 'en');
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await expect(page.locator('.filter-section[data-section-id="color"]')).toBeInViewport();
   });
 });

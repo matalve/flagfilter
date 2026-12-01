@@ -1,0 +1,1160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T12:08:12+00:00",
+  "title": "Design System: Flagfilter",
+  "extensions": {
+    "colorMeta": {
+      "band": {
+        "role": "primary",
+        "displayName": "Field Green",
+        "canonical": "#1d4537",
+        "tonalRamp": [
+          "#01110b",
+          "#032e21",
+          "#234b3d",
+          "#456d5e",
+          "#679180",
+          "#8bb6a5",
+          "#aed9c7",
+          "#cefae8"
+        ]
+      },
+      "band-raised": {
+        "role": "primary",
+        "displayName": "Raised Field Green",
+        "canonical": "#275545",
+        "tonalRamp": [
+          "#01110b",
+          "#032e22",
+          "#1e4c3d",
+          "#406e5d",
+          "#639280",
+          "#87b7a4",
+          "#a9dbc7",
+          "#cafce7"
+        ]
+      },
+      "band-ink": {
+        "role": "primary",
+        "displayName": "Band Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "band-muted": {
+        "role": "primary",
+        "displayName": "Band Sage",
+        "canonical": "#c9dbd2",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2723",
+          "#3a453f",
+          "#57655e",
+          "#77877f",
+          "#9ba9a2",
+          "#c1ccc7",
+          "#e8f1ec"
+        ]
+      },
+      "band-seam": {
+        "role": "primary",
+        "displayName": "Band Seam",
+        "canonical": "rgba(255, 255, 255, 0.18)"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Plate Sage",
+        "canonical": "#e4ede7",
+        "tonalRamp": [
+          "#090f0b",
+          "#222824",
+          "#3d4440",
+          "#5e6560",
+          "#808983",
+          "#a5ada8",
+          "#c7d0ca",
+          "#e8f1eb"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "recess": {
+        "role": "neutral",
+        "displayName": "Recess",
+        "canonical": "#d6e2da",
+        "tonalRamp": [
+          "#070f0a",
+          "#202923",
+          "#3b453f",
+          "#5c665f",
+          "#7e8982",
+          "#a3aea7",
+          "#c5d1c9",
+          "#e6f2ea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c2622",
+        "tonalRamp": [
+          "#080c0b",
+          "#202724",
+          "#3c4441",
+          "#596460",
+          "#7a8581",
+          "#9ea8a4",
+          "#c3cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4d5c55",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2723",
+          "#3a4540",
+          "#57655e",
+          "#78867f",
+          "#9ca9a2",
+          "#c1ccc7",
+          "#e8f1ed"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#d5ddd8",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3e4340",
+          "#5d635f",
+          "#7d8480",
+          "#a1a7a3",
+          "#c5cac7",
+          "#ecf0ed"
+        ]
+      },
+      "seam-strong": {
+        "role": "neutral",
+        "displayName": "Strong Seam",
+        "canonical": "#b4c2ba",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3b453f",
+          "#59645e",
+          "#7a867f",
+          "#9da8a2",
+          "#c3ccc6",
+          "#e9f0ec"
+        ]
+      },
+      "mark-bg": {
+        "role": "neutral",
+        "displayName": "Mark Ground",
+        "canonical": "#e9efeb",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4341",
+          "#5e635f",
+          "#7f8480",
+          "#a2a6a3",
+          "#c6cac8",
+          "#ecefed"
+        ]
+      },
+      "mark-hover": {
+        "role": "neutral",
+        "displayName": "Mark Ground Hover",
+        "canonical": "#dce6e0",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3d4440",
+          "#5b635f",
+          "#7c8580",
+          "#a0a7a3",
+          "#c5cbc7",
+          "#ebf0ed"
+        ]
+      },
+      "mark-active-bg": {
+        "role": "primary",
+        "displayName": "Active Mark",
+        "canonical": "#23443a",
+        "tonalRamp": [
+          "#030e0a",
+          "#172924",
+          "#2f4840",
+          "#4a695f",
+          "#6a8a80",
+          "#91aca3",
+          "#b8cfc7",
+          "#e1f3ed"
+        ]
+      },
+      "mark-active-ink": {
+        "role": "primary",
+        "displayName": "Active Mark Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "mark-drawing": {
+        "role": "secondary",
+        "displayName": "Drawn Mark Green",
+        "canonical": "#2e7d5b",
+        "tonalRamp": [
+          "#011209",
+          "#042f1e",
+          "#0e4f35",
+          "#237452",
+          "#4b9874",
+          "#71be98",
+          "#94e1bb",
+          "#c6fee0"
+        ]
+      },
+      "link": {
+        "role": "secondary",
+        "displayName": "Guide Green",
+        "canonical": "#2c6a52",
+        "tonalRamp": [
+          "#001007",
+          "#082c1f",
+          "#1e4c3a",
+          "#366e57",
+          "#589078",
+          "#82b19c",
+          "#add4c1",
+          "#d9f7e8"
+        ]
+      },
+      "link-hover": {
+        "role": "secondary",
+        "displayName": "Guide Green Deep",
+        "canonical": "#1d4a39",
+        "tonalRamp": [
+          "#010f08",
+          "#112b21",
+          "#294a3c",
+          "#426b5a",
+          "#638d7b",
+          "#8baf9e",
+          "#b4d1c4",
+          "#def5ea"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus Green",
+        "canonical": "#3d7a62",
+        "tonalRamp": [
+          "#001008",
+          "#082c20",
+          "#1f4c3b",
+          "#366e58",
+          "#589079",
+          "#82b19d",
+          "#add4c2",
+          "#d9f7e9"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c130e",
+          "#ab2c23",
+          "#d35245",
+          "#f08072",
+          "#ffad9f",
+          "#ffd9cd"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#2e7d4f",
+        "tonalRamp": [
+          "#001103",
+          "#002e15",
+          "#124f2d",
+          "#2a7147",
+          "#4e9468",
+          "#7bb58e",
+          "#a7d7b6",
+          "#d4f9df"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Overlay",
+        "canonical": "rgba(12, 20, 17, 0.62)"
+      },
+      "chip-ink": {
+        "role": "neutral",
+        "displayName": "Chip Ink",
+        "canonical": "#10201a",
+        "tonalRamp": [
+          "#060d0a",
+          "#1e2824",
+          "#384540",
+          "#55665f",
+          "#768780",
+          "#9aa9a3",
+          "#c0cdc7",
+          "#e7f1ed"
+        ]
+      },
+      "band-dark": {
+        "role": "primary",
+        "displayName": "Field Green (dark)",
+        "canonical": "#1e3a2f",
+        "mode": "dark",
+        "tonalRamp": [
+          "#040e09",
+          "#192922",
+          "#32473e",
+          "#4d685d",
+          "#6e8a7e",
+          "#93aca1",
+          "#bacfc6",
+          "#e3f3ec"
+        ]
+      },
+      "band-raised-dark": {
+        "role": "primary",
+        "displayName": "Raised Field Green (dark)",
+        "canonical": "#284a3d",
+        "mode": "dark",
+        "tonalRamp": [
+          "#030e09",
+          "#162a22",
+          "#2f483e",
+          "#49695c",
+          "#6a8b7d",
+          "#90ada0",
+          "#b8d0c5",
+          "#e1f4eb"
+        ]
+      },
+      "band-ink-dark": {
+        "role": "primary",
+        "displayName": "Band Ink (dark)",
+        "canonical": "#f1f5f2",
+        "mode": "dark",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242624",
+          "#404341",
+          "#5f6260",
+          "#808381",
+          "#a3a6a4",
+          "#c7cac8",
+          "#edefed"
+        ]
+      },
+      "band-muted-dark": {
+        "role": "primary",
+        "displayName": "Band Sage (dark)",
+        "canonical": "#a9c2b5",
+        "mode": "dark",
+        "tonalRamp": [
+          "#050d09",
+          "#1c2822",
+          "#36463e",
+          "#52675c",
+          "#73887d",
+          "#97aaa0",
+          "#becec5",
+          "#e5f2eb"
+        ]
+      },
+      "band-seam-dark": {
+        "role": "primary",
+        "displayName": "Band Seam (dark)",
+        "canonical": "rgba(255, 255, 255, 0.16)",
+        "mode": "dark"
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Coated Ground (dark)",
+        "canonical": "#13201a",
+        "mode": "dark",
+        "tonalRamp": [
+          "#05100b",
+          "#1d2a24",
+          "#38463f",
+          "#586760",
+          "#7b8b83",
+          "#9fafa7",
+          "#c2d2ca",
+          "#e2f3eb"
+        ]
+      },
+      "plate-dark": {
+        "role": "neutral",
+        "displayName": "Plate White (dark)",
+        "canonical": "#17241e",
+        "mode": "dark",
+        "tonalRamp": [
+          "#05100b",
+          "#1d2a24",
+          "#38463f",
+          "#586760",
+          "#7b8a83",
+          "#9fafa7",
+          "#c2d2ca",
+          "#e2f3eb"
+        ]
+      },
+      "recess-dark": {
+        "role": "neutral",
+        "displayName": "Recess (dark)",
+        "canonical": "#0e1814",
+        "mode": "dark",
+        "tonalRamp": [
+          "#06100c",
+          "#1f2925",
+          "#3a4541",
+          "#5a6661",
+          "#7d8a84",
+          "#a1aea9",
+          "#c4d1cc",
+          "#e4f2ec"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#e6ece8",
+        "mode": "dark",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4341",
+          "#5e635f",
+          "#7f8480",
+          "#a2a6a3",
+          "#c6cac8",
+          "#ecefed"
+        ]
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "#a7b6ae",
+        "mode": "dark",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3b4540",
+          "#58655e",
+          "#79867f",
+          "#9da8a2",
+          "#c2ccc7",
+          "#e9f1ec"
+        ]
+      },
+      "seam-dark": {
+        "role": "neutral",
+        "displayName": "Seam (dark)",
+        "canonical": "#2b3a33",
+        "mode": "dark",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2723",
+          "#39453f",
+          "#56655e",
+          "#77877f",
+          "#9ba9a2",
+          "#c1ccc7",
+          "#e8f1ec"
+        ]
+      },
+      "seam-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Seam (dark)",
+        "canonical": "#3c4f45",
+        "mode": "dark",
+        "tonalRamp": [
+          "#060d09",
+          "#1d2822",
+          "#37463e",
+          "#54665c",
+          "#75887d",
+          "#99aaa1",
+          "#bfcdc5",
+          "#e7f2eb"
+        ]
+      },
+      "mark-bg-dark": {
+        "role": "neutral",
+        "displayName": "Mark Ground (dark)",
+        "canonical": "#1f2c26",
+        "mode": "dark",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2723",
+          "#3a4540",
+          "#57655e",
+          "#78867f",
+          "#9ca8a2",
+          "#c2ccc7",
+          "#e9f1ed"
+        ]
+      },
+      "mark-hover-dark": {
+        "role": "neutral",
+        "displayName": "Mark Ground Hover (dark)",
+        "canonical": "#283830",
+        "mode": "dark",
+        "tonalRamp": [
+          "#070d0a",
+          "#1e2823",
+          "#39453f",
+          "#56665d",
+          "#76877e",
+          "#9ba9a1",
+          "#c0cdc6",
+          "#e7f1ec"
+        ]
+      },
+      "mark-active-bg-dark": {
+        "role": "primary",
+        "displayName": "Active Mark (dark)",
+        "canonical": "#b9d3c5",
+        "mode": "dark",
+        "tonalRamp": [
+          "#050d09",
+          "#1c2822",
+          "#36473e",
+          "#52675c",
+          "#72897d",
+          "#97aba0",
+          "#bdcec5",
+          "#e5f2eb"
+        ]
+      },
+      "mark-active-ink-dark": {
+        "role": "primary",
+        "displayName": "Active Mark Ink (dark)",
+        "canonical": "#10201a",
+        "mode": "dark",
+        "tonalRamp": [
+          "#060d0a",
+          "#1e2824",
+          "#384540",
+          "#55665f",
+          "#768780",
+          "#9aa9a3",
+          "#c0cdc7",
+          "#e7f1ed"
+        ]
+      },
+      "mark-drawing-dark": {
+        "role": "secondary",
+        "displayName": "Mark Sage (dark)",
+        "canonical": "#7fc7a2",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001208",
+          "#012f1d",
+          "#074f34",
+          "#2a7352",
+          "#509774",
+          "#75bd98",
+          "#98e1bb",
+          "#c4fedf"
+        ]
+      },
+      "link-dark": {
+        "role": "secondary",
+        "displayName": "Guide Green (dark)",
+        "canonical": "#8cc3a8",
+        "mode": "dark",
+        "tonalRamp": [
+          "#000f07",
+          "#0d2c1f",
+          "#244b3a",
+          "#3d6d57",
+          "#5e8f77",
+          "#87b09b",
+          "#b0d3c1",
+          "#dbf6e8"
+        ]
+      },
+      "link-hover-dark": {
+        "role": "secondary",
+        "displayName": "Guide Green Deep (dark)",
+        "canonical": "#b4dbc7",
+        "mode": "dark",
+        "tonalRamp": [
+          "#030e08",
+          "#162a21",
+          "#2f493c",
+          "#496a5a",
+          "#6a8b7a",
+          "#90ad9e",
+          "#b8d0c3",
+          "#e1f4ea"
+        ]
+      },
+      "focus-dark": {
+        "role": "secondary",
+        "displayName": "Focus Green (dark)",
+        "canonical": "#8cc3a8",
+        "mode": "dark",
+        "tonalRamp": [
+          "#000f07",
+          "#0d2c1f",
+          "#244b3a",
+          "#3d6d57",
+          "#5e8f77",
+          "#87b09b",
+          "#b0d3c1",
+          "#dbf6e8"
+        ]
+      },
+      "error-dark": {
+        "role": "status",
+        "displayName": "Error (dark)",
+        "canonical": "#f2938c",
+        "mode": "dark",
+        "tonalRamp": [
+          "#1e0102",
+          "#421312",
+          "#6a2b29",
+          "#954642",
+          "#ba6762",
+          "#d88f89",
+          "#f6b7b1",
+          "#ffe1dc"
+        ]
+      },
+      "success-dark": {
+        "role": "status",
+        "displayName": "Success (dark)",
+        "canonical": "#8fd1a8",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001004",
+          "#062d19",
+          "#1d4d32",
+          "#346f4e",
+          "#57916e",
+          "#81b393",
+          "#acd5ba",
+          "#d8f8e3"
+        ]
+      },
+      "overlay-dark": {
+        "role": "neutral",
+        "displayName": "Overlay (dark)",
+        "canonical": "rgba(0, 0, 0, 0.7)",
+        "mode": "dark"
+      },
+      "swatch-red": {
+        "role": "swatch",
+        "displayName": "Swatch Red",
+        "canonical": "#d52b1e",
+        "tonalRamp": [
+          "#290000",
+          "#540000",
+          "#830000",
+          "#b5150b",
+          "#de4536",
+          "#fa7867",
+          "#ffa796",
+          "#ffd5c7"
+        ]
+      },
+      "swatch-blue": {
+        "role": "swatch",
+        "displayName": "Swatch Blue",
+        "canonical": "#1f5fbf",
+        "tonalRamp": [
+          "#00062c",
+          "#002156",
+          "#0f3e84",
+          "#245eb6",
+          "#4681dc",
+          "#73a6f5",
+          "#a0cbff",
+          "#cef1ff"
+        ]
+      },
+      "swatch-green": {
+        "role": "swatch",
+        "displayName": "Swatch Green",
+        "canonical": "#138a3f",
+        "tonalRamp": [
+          "#001200",
+          "#003006",
+          "#00521b",
+          "#007632",
+          "#389953",
+          "#6db97d",
+          "#9ddba8",
+          "#cdfdd5"
+        ]
+      },
+      "swatch-yellow": {
+        "role": "swatch",
+        "displayName": "Swatch Yellow",
+        "canonical": "#f4c400",
+        "tonalRamp": [
+          "#180600",
+          "#391f00",
+          "#5d3b00",
+          "#835900",
+          "#a67c00",
+          "#c5a12c",
+          "#e4c773",
+          "#ffedad"
+        ]
+      },
+      "swatch-white": {
+        "role": "swatch",
+        "displayName": "Swatch White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "swatch-black": {
+        "role": "swatch",
+        "displayName": "Swatch Black",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "swatch-brown": {
+        "role": "swatch",
+        "displayName": "Swatch Brown",
+        "canonical": "#7b4a26",
+        "tonalRamp": [
+          "#180600",
+          "#381d08",
+          "#5c381e",
+          "#835534",
+          "#a77655",
+          "#c69b7e",
+          "#e5c1a9",
+          "#ffe8d5"
+        ]
+      },
+      "swatch-purple": {
+        "role": "swatch",
+        "displayName": "Swatch Purple",
+        "canonical": "#6a3d9a",
+        "tonalRamp": [
+          "#120123",
+          "#2f1549",
+          "#4f2e73",
+          "#724aa0",
+          "#946bc5",
+          "#b493e0",
+          "#d6bbfc",
+          "#f8e3ff"
+        ]
+      },
+      "swatch-orange": {
+        "role": "swatch",
+        "displayName": "Swatch Orange",
+        "canonical": "#e8771e",
+        "tonalRamp": [
+          "#220000",
+          "#490b00",
+          "#742500",
+          "#a13e00",
+          "#c86205",
+          "#e58c53",
+          "#ffb688",
+          "#ffe0bc"
+        ]
+      },
+      "binding": {
+        "role": "tertiary",
+        "displayName": "Binding Rule",
+        "canonical": "#8fbfa5",
+        "tonalRamp": [
+          "#011208",
+          "#042f1d",
+          "#1f4d37",
+          "#416f57",
+          "#64927a",
+          "#88b89e",
+          "#aadbc0",
+          "#cafce1"
+        ]
+      },
+      "binding-dark": {
+        "role": "tertiary",
+        "displayName": "Binding Rule (dark)",
+        "canonical": "#3f6e58",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001209",
+          "#022f1e",
+          "#1d4d38",
+          "#406f59",
+          "#62927b",
+          "#87b89f",
+          "#a9dbc2",
+          "#c9fce2"
+        ]
+      },
+      "mark-text": {
+        "role": "secondary",
+        "displayName": "Mark Text",
+        "canonical": "#4a6b5b",
+        "tonalRamp": [
+          "#001209",
+          "#0d2d20",
+          "#2a4a3b",
+          "#4b6c5c",
+          "#6d8f7e",
+          "#91b4a3",
+          "#b3d8c5",
+          "#d4f9e6"
+        ]
+      },
+      "mark-text-dark": {
+        "role": "secondary",
+        "displayName": "Mark Text (dark)",
+        "canonical": "#9fbcae",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001209",
+          "#132c22",
+          "#2f493d",
+          "#506a5e",
+          "#728e80",
+          "#96b3a5",
+          "#b8d6c8",
+          "#d9f7e8"
+        ]
+      },
+      "heading": {
+        "role": "secondary",
+        "displayName": "Key Heading Green",
+        "canonical": "#1f5a45",
+        "tonalRamp": [
+          "#00120a",
+          "#052e21",
+          "#104e3a",
+          "#37705a",
+          "#5b947d",
+          "#7fbaa1",
+          "#a1ddc3",
+          "#c2fee4"
+        ]
+      },
+      "heading-dark": {
+        "role": "secondary",
+        "displayName": "Key Heading Green (dark)",
+        "canonical": "#8fd0ae",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001208",
+          "#002f1d",
+          "#054f34",
+          "#327254",
+          "#569676",
+          "#7bbb9a",
+          "#9ddfbc",
+          "#c3ffdf"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "The Flagfilter wordmark in the band only; 1.5rem at 600px and below."
+      },
+      "headline": {
+        "displayName": "Species title",
+        "purpose": "The country name heading the flag modal."
+      },
+      "title": {
+        "displayName": "Specimen name",
+        "purpose": "A flag's name under its cell."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Modal prose (68ch cap) and the search field."
+      },
+      "key-mark": {
+        "displayName": "Key mark",
+        "purpose": "Words on key buttons."
+      },
+      "label": {
+        "displayName": "Key label",
+        "purpose": "Tracked uppercase key and help headings."
+      },
+      "field-mark": {
+        "displayName": "Field mark",
+        "purpose": "Tracked uppercase marks under each flag; stands in for small caps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 12px 32px rgba(18, 33, 27, 0.22)",
+        "dark": "0 12px 32px rgba(0, 0, 0, 0.55)",
+        "purpose": "Language menu and modal panel."
+      },
+      {
+        "name": "sample-edge",
+        "value": "0 0 0 1px var(--seam)",
+        "purpose": "1px ring keeping white-edged flags off the surface (language flags, family flags, modal flag)."
+      },
+      {
+        "name": "swatch-edge",
+        "value": "inset 0 0 0 1px rgba(16, 32, 26, 0.28)",
+        "dark": "inset 0 0 0 1px rgba(255, 255, 255, 0.3)",
+        "purpose": "Inked edge on colour swatches so white shows on white and black on dark."
+      },
+      {
+        "name": "lift",
+        "value": "0 6px 16px rgba(18, 52, 38, 0.18)",
+        "dark": "0 6px 16px rgba(0, 0, 0, 0.5)",
+        "purpose": "A flag cell under the pointer or keyboard focus lifts off the plate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.15s ease",
+        "purpose": "Background and colour changes on buttons, marks and chips."
+      },
+      {
+        "name": "reveal",
+        "value": "0.2s ease",
+        "purpose": "Chevron rotation, flag dim on hover, scroll-to-top fade."
+      },
+      {
+        "name": "reduced",
+        "value": "0.01ms",
+        "purpose": "All transitions under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "480px",
+        "purpose": "Two-up pattern, symbol and continent marks."
+      },
+      {
+        "name": "phone",
+        "value": "600px",
+        "purpose": "Full-bleed key, 16px plate gutter, fixed results bar, icon-only band Reset."
+      },
+      {
+        "name": "tablet",
+        "value": "768px",
+        "purpose": "Tighter container and modal padding."
+      },
+      {
+        "name": "desktop",
+        "value": "1024px",
+        "purpose": "320px sticky key column beside the plate."
+      }
+    ],
+    "focus": {
+      "value": "2px solid var(--focus); outline-offset: 2px",
+      "band": "outline-color: var(--band-muted)"
+    }
+  },
+  "components": [
+    {
+      "name": "Band Control",
+      "kind": "button",
+      "refersTo": "band-control",
+      "description": "40px square tile on the field-green band: language, help, theme.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-band-ctl\" aria-label=\"Help\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01\"/></svg></button></div>",
+      "css": ".ds-band { background: var(--band, #1d4537); padding: 16px; display: inline-flex; } .ds-band-ctl { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--band-seam, rgba(255,255,255,0.18)); border-radius: 4px; background: transparent; color: var(--band-ink, #fff); cursor: pointer; transition: background-color 0.15s ease; } .ds-band-ctl:hover { background: var(--band-raised, #275545); } .ds-band-ctl:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "48px search on the band, with a magnifier and a / key hint.",
+      "html": "<div class=\"ds-band\"><label class=\"ds-search\"><svg class=\"ds-search-ico\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></svg><input placeholder=\"Search flags by country name...\"><kbd class=\"ds-kbd\">/</kbd></label></div>",
+      "css": ".ds-band { background: var(--band, #1d4537); padding: 16px; } .ds-search { position: relative; display: block; max-width: 420px; } .ds-search input { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); width: 100%; height: 48px; padding: 0 56px 0 44px; border: 1px solid transparent; border-radius: 4px; background: var(--plate, #fff); color: var(--ink, #1c2622); font-size: 1rem; box-sizing: border-box; } .ds-search input::placeholder { color: var(--ink-muted, #4d5c55); } .ds-search input:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; } .ds-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted, #4d5c55); } .ds-kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--seam-strong, #b4c2ba); border-radius: 4px; color: var(--ink-muted, #4d5c55); font-size: 0.8rem; font-weight: 600; font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); }"
+    },
+    {
+      "name": "Key Mark",
+      "kind": "button",
+      "refersTo": "key-mark",
+      "description": "A mark in the key: colour swatch, one-stroke drawing, or a word. Rest, hover, active and disabled.",
+      "html": "<div class=\"ds-key\"><button class=\"ds-mark\"><span class=\"ds-sw\" style=\"background:#d52b1e\"></span>Red</button><button class=\"ds-mark ds-on\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.9 6.3.6-4.8 4.3 1.4 6.3L12 16.9l-5.6 3.2 1.4-6.3L3 9.5l6.3-.6z\"/></g></svg>Star</button><button class=\"ds-mark\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"1\"/><path d=\"M9 5v14M2 12h20\"/></g></svg>Cross</button><button class=\"ds-mark\" disabled>Oceania</button></div>",
+      "css": ".ds-key { display: grid; grid-template-columns: repeat(2, 140px); gap: 8px; padding: 16px; background: var(--plate, #fff); } .ds-mark { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); min-height: 40px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 4px; background: var(--mark-bg, #e9efeb); color: var(--ink, #1c2622); font-size: 0.9rem; line-height: 1.2; text-align: left; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-mark svg { color: var(--mark-drawing, #2e7d5b); flex-shrink: 0; } .ds-mark:not(:disabled):hover { background: var(--mark-hover, #dce6e0); } .ds-mark.ds-on, .ds-mark.ds-on:hover { background: var(--mark-active-bg, #23443a); color: var(--mark-active-ink, #fff); } .ds-mark.ds-on svg { color: currentColor; } .ds-mark:disabled { background: transparent; border-color: var(--seam, #d5ddd8); color: var(--ink-muted, #4d5c55); opacity: 0.55; cursor: not-allowed; } .ds-mark:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; } .ds-sw { width: 14px; height: 14px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16,32,26,0.28); flex-shrink: 0; }"
+    },
+    {
+      "name": "Active Filter Chip",
+      "kind": "chip",
+      "refersTo": "active-filter-chip",
+      "description": "Removable ticked mark shown under the search box on the band.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-chip\"><span class=\"ds-sw\" style=\"background:#d52b1e\"></span>Red<svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button> <button class=\"ds-chip\">Star<svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
+      "css": ".ds-band { background: var(--band, #1d4537); padding: 16px; } .ds-chip { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); height: 36px; padding: 0 8px 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 4px; background: var(--band-muted, #c9dbd2); color: #10201a; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease; } .ds-chip svg { opacity: 0.7; } .ds-chip:hover { background: #fff; } .ds-chip:hover svg { opacity: 1; } .ds-chip:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; } .ds-sw { width: 12px; height: 12px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16,32,26,0.28); }"
+    },
+    {
+      "name": "Flag Cell with Field Marks",
+      "kind": "card",
+      "refersTo": "flag-cell-image",
+      "description": "The plate's specimen: 3:2 recess, name, field marks (ticked in ink first, the flag's own in sage, max 4). The whole cell is the button.",
+      "html": "<div class=\"ds-plate\"><article class=\"ds-cell\"><div class=\"ds-flag\"><svg viewBox=\"0 0 30 20\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\"><rect width=\"30\" height=\"10\" fill=\"#ef2b2d\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#009e49\"/><polygon points=\"15,6 16.2,9.4 19.8,9.4 16.9,11.5 18,15 15,12.9 12,15 13.1,11.5 10.2,9.4 13.8,9.4\" fill=\"#fcd116\"/></svg></div><h3>Burkina Faso</h3><ul class=\"ds-marks\"><li class=\"ds-match\">Red</li><li class=\"ds-match\">Star</li><li>Horizontal</li></ul><button class=\"ds-hit\" aria-label=\"Burkina Faso\"></button></article></div>",
+      "css": ".ds-plate { background: var(--ground, #e4ede7); padding: 24px; } .ds-cell { position: relative; width: 200px; display: flex; flex-direction: column; gap: 4px; font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); } .ds-flag { aspect-ratio: 3 / 2; background: var(--recess, #d6e2da); border-radius: 4px; overflow: hidden; margin-bottom: 8px; transition: filter 0.2s ease; } .ds-cell h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--ink, #1c2622); } .ds-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mark-drawing, #2e7d5b); } .ds-marks .ds-match { color: var(--ink, #1c2622); font-weight: 600; } .ds-hit { position: absolute; inset: -6px; border: 0; border-radius: 6px; background: none; cursor: pointer; } .ds-cell:hover h3 { color: var(--link, #2c6a52); } .ds-cell:hover .ds-flag { filter: brightness(0.96); } .ds-hit:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "Primary action in modals and forms (Wikipedia, Submit).",
+      "html": "<button class=\"ds-btn-filled\">Read on Wikipedia</button>",
+      "css": ".ds-btn-filled { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); min-height: 44px; padding: 8px 16px; border: 1px solid transparent; border-radius: 4px; background: var(--band, #1d4537); color: var(--band-ink, #fff); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease; } .ds-btn-filled:hover { background: var(--band-raised, #275545); } .ds-btn-filled:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action (the affiliate Shop link, Cancel).",
+      "html": "<button class=\"ds-btn-outline\">Shop flags</button>",
+      "css": ".ds-btn-outline { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); min-height: 44px; padding: 8px 16px; border: 1px solid var(--seam-strong, #b4c2ba); border-radius: 4px; background: transparent; color: var(--ink, #1c2622); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; } .ds-btn-outline:hover { background: var(--mark-bg, #e9efeb); } .ds-btn-outline:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+    },
+    {
+      "name": "Flag Tag",
+      "kind": "chip",
+      "refersTo": "flag-tag",
+      "description": "A flag's tags and search words in the species page's recess panel.",
+      "html": "<div class=\"ds-recess\"><a class=\"ds-tag\" href=\"#\">Horizontal</a> <a class=\"ds-tag\" href=\"#\">Star</a></div>",
+      "css": ".ds-recess { background: var(--recess, #d6e2da); padding: 16px; border-radius: 4px; display: flex; gap: 8px; } .ds-tag { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; font-size: 0.85rem; color: var(--ink, #1c2622); text-decoration: none; background: var(--plate, #fff); border: 1px solid var(--seam, #d5ddd8); border-radius: 4px; } .ds-tag:hover { border-color: var(--seam-strong, #b4c2ba); background: var(--mark-bg, #e9efeb); } .ds-tag:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+    },
+    {
+      "name": "Results Bar",
+      "kind": "nav",
+      "refersTo": "results-bar-show",
+      "description": "Phone-only fixed bar: Show N flags and a labelled Reset.",
+      "html": "<div class=\"ds-bar\"><button class=\"ds-show\">Show 76 flags</button><button class=\"ds-reset\">Reset</button></div>",
+      "css": ".ds-bar { display: flex; gap: 8px; padding: 12px 16px; background: var(--plate, #fff); border-top: 1px solid var(--seam, #d5ddd8); width: 358px; } .ds-show, .ds-reset { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); height: 48px; border-radius: 4px; font-weight: 600; cursor: pointer; } .ds-show { flex: 1; border: 0; background: var(--band, #1d4537); color: var(--band-ink, #fff); font-variant-numeric: tabular-nums; } .ds-show:hover { background: var(--band-raised, #275545); } .ds-reset { padding: 0 16px; border: 1px solid var(--seam-strong, #b4c2ba); background: var(--plate, #fff); color: var(--ink, #1c2622); } .ds-reset:hover { background: var(--mark-bg, #e9efeb); } .ds-show:focus-visible, .ds-reset:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Field Guide Plates",
+    "overview": "Flagfilter reads like a modern field guide, not an antique one. A deep field-green band carries the shell; below it a key of marks lies as a white leaf beside a plate of specimens on pale sage, the way a field guide's plates are tinted. The visitor ticks the marks they remember, the plate shrinks, and under every flag a short line of field marks says which of their marks it carries and what else to look for. The flag is the specimen and the only thing on the page allowed full colour; every interface colour is a green-grey from the same family, so nothing competes with a red, a gold or a blue that belongs to a country.\n\nThe density is a reference book's: many specimens per screen, uniform 3:2 cells, labels set small and tracked. Panels divide on hairline seams rather than shadows, corners are barely softened, and nothing is a pill. Light and dark are both first-class; dark keeps the band, darkens the ground to near-black green and inverts the active mark to pale sage on dark ink.\n\nThe world refuses the category's teal-card catalogue with pill chips and \"Learn more\" buttons, and equally refuses the costume of an old book: no cream paper, no book serif, no illustrated birds or ornament, no national motifs, no quiz feel.",
+    "keyCharacteristics": [
+      "Field-green band shell; cool white plate and key below it.",
+      "Flags are the only saturated colour; colour swatches are fixed flag-like hues.",
+      "Hairline seams instead of shadows; shadows only on what floats.",
+      "Two radii (4px controls, 6px plates); nothing is a pill.",
+      "One typeface, Libre Franklin, with tracked uppercase for key labels and true italic for alternate names.",
+      "Patterns and symbols drawn as one-stroke icons; every other mark is a word."
+    ],
+    "rules": [
+      {
+        "name": "The Specimen Colour Rule",
+        "body": "The flags are the only saturated colour on the page. Every interface colour is drawn from the green-grey family; the only exceptions are the colour swatches, which are samples of flag colour, and the two status colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Modes Rule",
+        "body": "Every colour token has a dark value (the `-dark` keys). Light and dark are both first-class; nothing is designed in one and inverted for the other. Where a band-green fill would sink into the dark ground (filled buttons, the results bar), dark mode uses the pale active-mark pair instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tracked Capitals Rule",
+        "body": "Key labels and section headings are set in tracked uppercase as a cited stand-in for small caps, since the Google Fonts subset is not guaranteed to carry `smcp` and synthesized small caps are worse. Field marks under the flags are not labels and stay in sentence case. If a font with real small caps is ever loaded, switch; never fake them.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Libre Franklin is the only typeface. Hierarchy comes from size, weight (400 to 600) and tracking, not from a second family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Seam Rule",
+        "body": "Panels and sections divide on hairline seams (1px, seam colour), never on shadows. If something does not float or lift under the pointer, it gets no shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Pill Rule",
+        "body": "No element takes a fully rounded radius. A chip is a 4px rectangle like any other control.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep the flags the only saturated colour; take every interface colour from the green-grey tokens.",
+      "Do give every new colour a dark value and check both modes.",
+      "Do divide with 1px seams; reserve the float shadow for menus and modals.",
+      "Do use 4px for controls and 6px for plates; 2px only for miniature samples.",
+      "Do draw new pattern or symbol marks as one-stroke 24px icons (1.6 stroke, round caps and joins, `#i-pat-*` / `#i-sym-*` in the inline sprite); give other mark groups words.",
+      "Do set marks and key labels in tracked uppercase, alternate names in true italic, and counts in tabular figures.",
+      "Do make a whole specimen cell the hit area rather than adding a button inside it.",
+      "Do keep the 3:2 cell with `contain` so no flag is cropped."
+    ],
+    "donts": [
+      "Don't add a saturated UI accent, gradient or brand colour that competes with a flag.",
+      "Don't use pill shapes or fully rounded chips.",
+      "Don't put shadows on resting cards, marks or panels.",
+      "Don't add cream paper, book serifs, illustrated birds, ornament, mascots or national motifs.",
+      "Don't add a second typeface, or synthesize small caps.",
+      "Don't add \"Learn more\" buttons to flag cells.",
+      "Don't draw icons as filled glyphs, icon fonts or CDN icon sets in the key."
+    ]
+  }
+}

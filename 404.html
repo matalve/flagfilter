@@ -15,68 +15,99 @@
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <meta name="theme-color" content="#1e8080">
+    <meta name="theme-color" content="#1d4537">
     <style>
         :root {
-            --primary-color: #1e8080;
-            --text-color: #1f2937;
-            --muted-color: #4b5563;
-            --bg-color: #f9fafb;
-            --card-bg: #ffffff;
-            --border-color: #e5e7eb;
+            color-scheme: light;
+            --band: #1d4537;
+            --band-ink: #ffffff;
+            --ground: #e4ede7;
+            --plate: #ffffff;
+            --ink: #1c2622;
+            --ink-muted: #4d5c55;
+            --seam: #d5ddd8;
+            --link: #2c6a52;
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --primary-color: #44bbbb;
-                --text-color: #f9fafb;
-                --muted-color: #d1d5db;
-                --bg-color: #111827;
-                --card-bg: #1f2937;
-                --border-color: #374151;
+                color-scheme: dark;
+                --band: #1e3a2f;
+                --band-ink: #f1f5f2;
+                --ground: #13201a;
+                --plate: #17241e;
+                --ink: #e6ece8;
+                --ink-muted: #a7b6ae;
+                --seam: #2b3a33;
+                --link: #8cc3a8;
             }
         }
         body {
             margin: 0;
             min-height: 100vh;
             display: grid;
+            grid-template-rows: auto 1fr;
+            box-sizing: border-box;
+            background: var(--ground);
+            color: var(--ink);
+            font-family: 'Libre Franklin', system-ui, -apple-system, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+        .band {
+            background: var(--band);
+            border-bottom: 3px solid #8fbfa5;
+            color: var(--band-ink);
+            padding: 16px 24px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .band a {
+            color: inherit;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .page {
+            display: grid;
             place-items: center;
             padding: 16px;
-            box-sizing: border-box;
-            background: var(--bg-color);
-            color: var(--text-color);
-            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.5;
         }
         main {
             max-width: 32rem;
             width: 100%;
             box-sizing: border-box;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
+            background: var(--plate);
+            border: 1px solid var(--seam);
+            border-radius: 6px;
             padding: 24px;
         }
         section + section {
             margin-top: 24px;
             padding-top: 24px;
-            border-top: 1px solid var(--border-color);
+            border-top: 1px solid var(--seam);
         }
         h1 {
             font-size: 1.375rem;
+            font-weight: 600;
             margin: 0 0 8px;
         }
         p {
             margin: 0 0 16px;
-            color: var(--muted-color);
+            color: var(--ink-muted);
         }
-        a {
-            color: var(--primary-color);
-            font-weight: 600;
+        main a {
+            color: var(--link);
+            font-weight: 500;
             text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
+    <div class="band"><a href="/">Flagfilter</a></div>
+    <div class="page">
     <main>
         <section>
             <h1 data-i18n="not_found_heading">Page not found</h1>
@@ -89,5 +120,6 @@
             <a href="/?lang=es" data-i18n="not_found_link">Ir a Flagfilter</a>
         </section>
     </main>
+    </div>
 </body>
 </html>

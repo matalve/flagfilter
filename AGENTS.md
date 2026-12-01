@@ -60,8 +60,11 @@ This file documents how AI coding assistants should work in this repository.
   fails if they disagree. Nothing else should carry its own copy of the list — that
   drift is what #182 was. In `flaginfo.json`, `tags` holds these values and nothing
   else (CI enforces it); a searchable word with no button goes in the flag's `aliases`.
-- Icons are an inline SVG `<symbol>` sprite in `index.html` (Font Awesome 6 solid
-  paths, ids `#i-*`). Add new icons to the sprite; do not add icon CDNs or webfonts.
+- Icons are an inline SVG `<symbol>` sprite in `index.html`, ids `#i-*`. Interface
+  icons are Font Awesome 6 solid paths; the filter key's pattern and symbol drawings
+  (`#i-pat-*`, `#i-sym-*`) are one-stroke 24px drawings in a `<g>` with `stroke`, not
+  `fill`. Other filter groups are words only. Add new icons to the sprite; do not add
+  icon CDNs or webfonts.
 - `index.html` preloads the first flag image (`w320/af.webp`) as the LCP image.
   The grid is sorted by localized name, so that is Afghanistan. Any change that
   alters which flag renders first must update that preload.

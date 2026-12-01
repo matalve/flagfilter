@@ -47,14 +47,11 @@ export function hasTextValue(value) {
 
 export function setButtonLabel(button, label) {
     const icon = button.querySelector('.icon');
-    if (!icon) {
-        button.textContent = label;
-        return;
-    }
-
     button.innerHTML = '';
-    button.appendChild(icon);
-    icon.setAttribute('aria-hidden', 'true');
+    if (icon) {
+        button.appendChild(icon);
+        icon.setAttribute('aria-hidden', 'true');
+    }
 
     // The label goes in an element of its own rather than straight onto the
     // button. A bare text node inside a flex container is an anonymous flex item,

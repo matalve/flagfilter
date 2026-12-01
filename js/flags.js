@@ -144,10 +144,47 @@ function createFlagCard(flag) {
     flagCard.innerHTML = `
         <img src="${flag.url}" alt="${t('flag_image_alt', { name: flag.name })}" width="${FLAG_IMAGE_SOURCE_WIDTH}" height="${FLAG_GRID_IMAGE_HEIGHT}" loading="lazy">
         <h3>${flag.name}</h3>
-        <button class="learn-more-btn" data-code="${flag.code}" aria-haspopup="dialog">${t('learn_more')}</button>
+        <ul class="flag-marks" aria-label="${t('flag_marks_aria')}" hidden></ul>
+        <button class="learn-more-btn" data-code="${flag.code}" aria-haspopup="dialog"><span class="sr-only">${t('learn_more')}</span></button>
     `;
 
     return flagCard;
+}
+
+// Field marks, as a field guide points at them. First the marks the visitor has
+// ticked in the key, every one of which this flag carries (they all must match),
+// set in ink; then the flag's own patterns, symbols and other marks the key has
+// not ticked, in sage, which are what tell the remaining flags apart. Colours and
+// continent appear only when ticked: the image already shows the colours.
+const MARK_GROUPS = FILTER_GROUPS.filter((group) => group.field === 'tags');
+const MAX_FIELD_MARKS = 4;
+// However many marks are ticked, the flag still shows two of its own, or the
+// line would only repeat the chips above.
+const MIN_OWN_MARKS = 2;
+
+function updateFlagMarks(flagCard, flag) {
+    const matched = FILTER_GROUPS.flatMap((group) => group.values
+        .filter((value) => state.filters[group.key].has(value))
+        .map((value) => ({ label: t(`${group.key}_${value}`), match: true })));
+    const others = MARK_GROUPS.flatMap((group) => group.values
+        .filter((value) => flag.tags.includes(value) && !state.filters[group.key].has(value))
+        .map((value) => ({ label: t(`${group.key}_${value}`), match: false })));
+    const marks = [...matched, ...others.slice(0, Math.max(MIN_OWN_MARKS, MAX_FIELD_MARKS - matched.length))];
+
+    const signature = marks.map((mark) => `${mark.match ? '+' : ''}${mark.label}`).join('|');
+    if (flagCard.dataset.marks === signature) {
+        return;
+    }
+    flagCard.dataset.marks = signature;
+
+    const list = flagCard.querySelector('.flag-marks');
+    list.replaceChildren(...marks.map((mark) => {
+        const item = document.createElement('li');
+        item.textContent = mark.label;
+        item.classList.toggle('is-match', mark.match);
+        return item;
+    }));
+    list.hidden = marks.length === 0;
 }
 
 function buildFlagCards() {
@@ -183,6 +220,7 @@ export function renderFlagGrid() {
             image.removeAttribute('fetchpriority');
         }
 
+        updateFlagMarks(flagCard, flag);
         visibleCards.add(flagCard);
         flagGrid().appendChild(flagCard);
     });
