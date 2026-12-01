@@ -2151,3 +2151,29 @@ test.describe('Polish', () => {
     await expect(page.locator('.flag-card .flag-marks li')).toHaveText(['Star', 'Horizontal', 'Pan-African']);
   });
 });
+
+test.describe('Help and search wording', () => {
+  test('the help reads as short lists and says the box takes more than country names', async ({ page }) => {
+    await gotoApp(page, 'en');
+    await page.locator('#infoButton').click();
+    const help = page.locator('#infoModal .help-content');
+
+    await expect(help.locator('h3')).toHaveText(['Search', 'Filter', 'Flag order', 'Links and shortcuts']);
+    const searchItems = help.locator('section').first().locator('.help-list li');
+    await expect(searchItems).toHaveCount(3);
+    await expect(searchItems.nth(2)).toContainText('color, symbol or pattern');
+    await expect(help.locator('section').nth(1).locator('.help-list li')).toHaveCount(3);
+    await expect(help.locator('section').nth(3).locator('.help-list li')).toHaveCount(2);
+  });
+
+  test('the placeholder is short, and the accessible name names everything the box takes', async ({ page }) => {
+    await gotoApp(page, 'en');
+    const input = page.locator('#searchInput');
+    await expect(input).toHaveAttribute('placeholder', 'Search by country name...');
+    await expect(input).toHaveAccessibleName('Search flags by country name, color or symbol');
+
+    await gotoApp(page, 'es');
+    await expect(input).toHaveAttribute('placeholder', 'Buscar por país...');
+    await expect(input).toHaveAccessibleName('Buscar banderas por país, color o símbolo');
+  });
+});

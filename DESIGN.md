@@ -348,7 +348,7 @@ The first Tab stop is "Skip to the flags": off screen until focused, then a plat
 Fixed to the bottom at 600px and below, on plate white over a seam: a full-width "Show N flags" button in band green with tabular figures, and a labelled outline Reset when filters are active. Disabled (no results) it falls back to mark ground and muted ink.
 
 ### Modals
-The species page and the help page: plate white, seam edge, 6px, float shadow, 32px padding (24px at 768px and below), 760px wide (640px for help). A 44px close tile sticks to the top of the scrolling panel. The modal flag sits up to 420px wide with a 1px seam ring. Tags and search words sit in a recess panel as 32px plate-white tags.
+The species page and the help page: plate white, seam edge, 6px, float shadow, 32px padding (24px at 768px and below), 760px wide (640px for help). A 44px close tile sticks to the top of the scrolling panel. The owner likes it anchored there and wants the reading area kept as wide as possible, so there is no header row and no reserved gutter beside the text; the tile carries a ring of the panel's colour so scrolled text is not cut beside it. The modal flag sits up to 420px wide with a 1px seam ring. Tags and search words sit in a recess panel as 32px plate-white tags.
 
 ### Not-found page
 404.html repeats the core tokens inline (band, ground, plate, ink, seam, link) and follows the system preference for dark. It is a band with the wordmark over a single 6px plate holding both languages, split by a seam.

@@ -1356,6 +1356,20 @@ main {
     margin-top: 0;
 }
 
+/* Short lists the eye can run down: one point to a line, a plain marker, no
+   boxes. The marker takes the key's green so it reads as part of the guide. */
+.help-list {
+    margin: 0 0 var(--s-3);
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--s-1);
+    max-width: 68ch;
+}
+
+.help-list li::marker {
+    color: var(--mark-drawing);
+}
+
 .about-content {
     margin-top: var(--s-5);
     padding-top: var(--s-2);
