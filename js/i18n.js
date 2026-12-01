@@ -105,6 +105,11 @@ function applyStaticTranslations() {
     infoButton.setAttribute('aria-label', t('info_button_aria'));
     darkModeToggle.setAttribute('aria-label', t('dark_mode_aria'));
 
+    const skipLink = document.querySelector('.skip-link');
+    if (skipLink) {
+        skipLink.textContent = t('skip_to_flags');
+    }
+
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
     if (scrollToTopBtn) {
         scrollToTopBtn.setAttribute('aria-label', t('scroll_to_top_aria'));

@@ -11,6 +11,7 @@ import {
 import { t } from './translate.js';
 import { COLOR_VALUES, FILTER_GROUPS } from './filter-config.js';
 import { updateResultsBar } from './results-bar.js';
+import { resetAllFilters } from './filters.js';
 
 // tag -> i18n key of its button label, for the values a flag carries in tags.
 // Continent is left out: it is not a tag, and a continent name in the haystack
@@ -155,7 +156,9 @@ function createFlagCard(flag) {
 // ticked in the key, every one of which this flag carries (they all must match),
 // set in ink; then the flag's own patterns, symbols and other marks the key has
 // not ticked, in sage, which are what tell the remaining flags apart. Colours and
-// continent appear only when ticked: the image already shows the colours.
+// continent never appear: the image already shows the colours, and a continent
+// is not something on the flag. With six marks ticked, repeating the colours on
+// every cell only restated the chips above.
 const MARK_GROUPS = FILTER_GROUPS.filter((group) => group.field === 'tags');
 const MAX_FIELD_MARKS = 4;
 // However many marks are ticked, the flag still shows two of its own, or the
@@ -163,7 +166,7 @@ const MAX_FIELD_MARKS = 4;
 const MIN_OWN_MARKS = 2;
 
 function updateFlagMarks(flagCard, flag) {
-    const matched = FILTER_GROUPS.flatMap((group) => group.values
+    const matched = MARK_GROUPS.flatMap((group) => group.values
         .filter((value) => state.filters[group.key].has(value))
         .map((value) => ({ label: t(`${group.key}_${value}`), match: true })));
     const others = MARK_GROUPS.flatMap((group) => group.values
@@ -197,9 +200,24 @@ function buildFlagCards() {
 export function renderFlagGrid() {
     if (state.filteredFlags.length === 0) {
         flagGrid().replaceChildren();
-        const noResults = document.createElement('p');
+        // The empty plate offers the way back, not just the news: a Reset in the
+        // place the visitor is looking, so a desktop visitor need not go back up
+        // to the band for it.
+        const noResults = document.createElement('div');
         noResults.className = 'no-results';
-        noResults.textContent = t('no_results');
+        const message = document.createElement('p');
+        message.textContent = t('no_results');
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'modal-btn modal-btn--outline no-results-reset';
+        reset.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg>';
+        reset.append(` ${t('reset_button')}`);
+        reset.setAttribute('aria-label', t('reset_button_aria'));
+        reset.addEventListener('click', () => {
+            resetAllFilters();
+            document.getElementById('searchInput').focus();
+        });
+        noResults.append(message, reset);
         flagGrid().appendChild(noResults);
         updateFlagCounter(0);
         return;
