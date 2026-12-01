@@ -7,31 +7,31 @@
       "band": {
         "role": "primary",
         "displayName": "Field Green",
-        "canonical": "#23443a",
+        "canonical": "#1d4537",
         "tonalRamp": [
-          "#030e0a",
-          "#172924",
-          "#2f4840",
-          "#4a695f",
-          "#6a8a80",
-          "#91aca3",
-          "#b8cfc7",
-          "#e1f3ed"
+          "#01110b",
+          "#032e21",
+          "#234b3d",
+          "#456d5e",
+          "#679180",
+          "#8bb6a5",
+          "#aed9c7",
+          "#cefae8"
         ]
       },
       "band-raised": {
         "role": "primary",
         "displayName": "Raised Field Green",
-        "canonical": "#2d5246",
+        "canonical": "#275545",
         "tonalRamp": [
-          "#020e0a",
-          "#152a23",
-          "#2d493f",
-          "#476a5e",
-          "#688b7f",
-          "#8fada2",
-          "#b7d0c6",
-          "#e0f4ec"
+          "#01110b",
+          "#032e22",
+          "#1e4c3d",
+          "#406e5d",
+          "#639280",
+          "#87b7a4",
+          "#a9dbc7",
+          "#cafce7"
         ]
       },
       "band-ink": {
@@ -71,17 +71,17 @@
       },
       "ground": {
         "role": "neutral",
-        "displayName": "Coated Ground",
-        "canonical": "#f4f6f3",
+        "displayName": "Plate Sage",
+        "canonical": "#e4ede7",
         "tonalRamp": [
-          "#0b0b0a",
-          "#242524",
-          "#414240",
-          "#60625f",
-          "#818380",
-          "#a4a5a3",
-          "#c8c9c8",
-          "#eeefed"
+          "#090f0b",
+          "#222824",
+          "#3d4440",
+          "#5e6560",
+          "#808983",
+          "#a5ada8",
+          "#c7d0ca",
+          "#e8f1eb"
         ]
       },
       "plate": {
@@ -102,16 +102,16 @@
       "recess": {
         "role": "neutral",
         "displayName": "Recess",
-        "canonical": "#eef2ef",
+        "canonical": "#d6e2da",
         "tonalRamp": [
-          "#0a0b0b",
-          "#242624",
-          "#404341",
-          "#5f6260",
-          "#808381",
-          "#a3a6a4",
-          "#c7cac8",
-          "#edefed"
+          "#070f0a",
+          "#202923",
+          "#3b453f",
+          "#5c665f",
+          "#7e8982",
+          "#a3aea7",
+          "#c5d1c9",
+          "#e6f2ea"
         ]
       },
       "ink": {
@@ -236,17 +236,17 @@
       },
       "mark-drawing": {
         "role": "secondary",
-        "displayName": "Mark Sage",
-        "canonical": "#4f6f60",
+        "displayName": "Drawn Mark Green",
+        "canonical": "#2e7d5b",
         "tonalRamp": [
-          "#030e09",
-          "#182921",
-          "#31483d",
-          "#4c695b",
-          "#6c8a7c",
-          "#92ac9f",
-          "#b9cfc4",
-          "#e2f3eb"
+          "#011209",
+          "#042f1e",
+          "#0e4f35",
+          "#237452",
+          "#4b9874",
+          "#71be98",
+          "#94e1bb",
+          "#c6fee0"
         ]
       },
       "link": {
@@ -417,49 +417,49 @@
       "ground-dark": {
         "role": "neutral",
         "displayName": "Coated Ground (dark)",
-        "canonical": "#0f1613",
+        "canonical": "#13201a",
         "mode": "dark",
         "tonalRamp": [
-          "#090c0b",
-          "#222624",
-          "#3d4441",
-          "#5b6360",
-          "#7c8581",
-          "#a0a7a4",
-          "#c5cbc8",
-          "#ebf0ed"
+          "#05100b",
+          "#1d2a24",
+          "#38463f",
+          "#586760",
+          "#7b8b83",
+          "#9fafa7",
+          "#c2d2ca",
+          "#e2f3eb"
         ]
       },
       "plate-dark": {
         "role": "neutral",
         "displayName": "Plate White (dark)",
-        "canonical": "#17211c",
+        "canonical": "#17241e",
         "mode": "dark",
         "tonalRamp": [
-          "#080c0a",
-          "#202723",
-          "#3c4440",
-          "#59645f",
-          "#7a8580",
-          "#9ea8a3",
-          "#c3cbc7",
-          "#eaf0ed"
+          "#05100b",
+          "#1d2a24",
+          "#38463f",
+          "#586760",
+          "#7b8a83",
+          "#9fafa7",
+          "#c2d2ca",
+          "#e2f3eb"
         ]
       },
       "recess-dark": {
         "role": "neutral",
         "displayName": "Recess (dark)",
-        "canonical": "#111a16",
+        "canonical": "#0e1814",
         "mode": "dark",
         "tonalRamp": [
-          "#080c0a",
-          "#212724",
-          "#3c4440",
-          "#5a645f",
-          "#7b8580",
-          "#9ea8a3",
-          "#c4cbc8",
-          "#eaf0ed"
+          "#06100c",
+          "#1f2925",
+          "#3a4541",
+          "#5a6661",
+          "#7d8a84",
+          "#a1aea9",
+          "#c4d1cc",
+          "#e4f2ec"
         ]
       },
       "ink-dark": {
@@ -593,17 +593,17 @@
       "mark-drawing-dark": {
         "role": "secondary",
         "displayName": "Mark Sage (dark)",
-        "canonical": "#9fbcae",
+        "canonical": "#7fc7a2",
         "mode": "dark",
         "tonalRamp": [
-          "#050e09",
-          "#1a2922",
-          "#34473e",
-          "#4f685c",
-          "#70897d",
-          "#95aba0",
-          "#bccec5",
-          "#e4f3eb"
+          "#001208",
+          "#012f1d",
+          "#074f34",
+          "#2a7352",
+          "#509774",
+          "#75bd98",
+          "#98e1bb",
+          "#c4fedf"
         ]
       },
       "link-dark": {
@@ -826,6 +826,99 @@
           "#ffb688",
           "#ffe0bc"
         ]
+      },
+      "binding": {
+        "role": "tertiary",
+        "displayName": "Binding Rule",
+        "canonical": "#8fbfa5",
+        "tonalRamp": [
+          "#011208",
+          "#042f1d",
+          "#1f4d37",
+          "#416f57",
+          "#64927a",
+          "#88b89e",
+          "#aadbc0",
+          "#cafce1"
+        ]
+      },
+      "binding-dark": {
+        "role": "tertiary",
+        "displayName": "Binding Rule (dark)",
+        "canonical": "#3f6e58",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001209",
+          "#022f1e",
+          "#1d4d38",
+          "#406f59",
+          "#62927b",
+          "#87b89f",
+          "#a9dbc2",
+          "#c9fce2"
+        ]
+      },
+      "mark-text": {
+        "role": "secondary",
+        "displayName": "Mark Text",
+        "canonical": "#4a6b5b",
+        "tonalRamp": [
+          "#001209",
+          "#0d2d20",
+          "#2a4a3b",
+          "#4b6c5c",
+          "#6d8f7e",
+          "#91b4a3",
+          "#b3d8c5",
+          "#d4f9e6"
+        ]
+      },
+      "mark-text-dark": {
+        "role": "secondary",
+        "displayName": "Mark Text (dark)",
+        "canonical": "#9fbcae",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001209",
+          "#132c22",
+          "#2f493d",
+          "#506a5e",
+          "#728e80",
+          "#96b3a5",
+          "#b8d6c8",
+          "#d9f7e8"
+        ]
+      },
+      "heading": {
+        "role": "secondary",
+        "displayName": "Key Heading Green",
+        "canonical": "#1f5a45",
+        "tonalRamp": [
+          "#00120a",
+          "#052e21",
+          "#104e3a",
+          "#37705a",
+          "#5b947d",
+          "#7fbaa1",
+          "#a1ddc3",
+          "#c2fee4"
+        ]
+      },
+      "heading-dark": {
+        "role": "secondary",
+        "displayName": "Key Heading Green (dark)",
+        "canonical": "#8fd0ae",
+        "mode": "dark",
+        "tonalRamp": [
+          "#001208",
+          "#002f1d",
+          "#054f34",
+          "#327254",
+          "#569676",
+          "#7bbb9a",
+          "#9ddfbc",
+          "#c3ffdf"
+        ]
       }
     },
     "typographyMeta": {
@@ -863,7 +956,7 @@
         "name": "float",
         "value": "0 12px 32px rgba(18, 33, 27, 0.22)",
         "dark": "0 12px 32px rgba(0, 0, 0, 0.55)",
-        "purpose": "Language menu and modal panel only."
+        "purpose": "Language menu and modal panel."
       },
       {
         "name": "sample-edge",
@@ -875,6 +968,12 @@
         "value": "inset 0 0 0 1px rgba(16, 32, 26, 0.28)",
         "dark": "inset 0 0 0 1px rgba(255, 255, 255, 0.3)",
         "purpose": "Inked edge on colour swatches so white shows on white and black on dark."
+      },
+      {
+        "name": "lift",
+        "value": "0 6px 16px rgba(18, 52, 38, 0.18)",
+        "dark": "0 6px 16px rgba(0, 0, 0, 0.5)",
+        "purpose": "A flag cell under the pointer or keyboard focus lifts off the plate."
       }
     ],
     "motion": [
@@ -928,7 +1027,7 @@
       "refersTo": "band-control",
       "description": "40px square tile on the field-green band: language, help, theme.",
       "html": "<div class=\"ds-band\"><button class=\"ds-band-ctl\" aria-label=\"Help\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01\"/></svg></button></div>",
-      "css": ".ds-band { background: var(--band, #23443a); padding: 16px; display: inline-flex; } .ds-band-ctl { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--band-seam, rgba(255,255,255,0.18)); border-radius: 4px; background: transparent; color: var(--band-ink, #fff); cursor: pointer; transition: background-color 0.15s ease; } .ds-band-ctl:hover { background: var(--band-raised, #2d5246); } .ds-band-ctl:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; }"
+      "css": ".ds-band { background: var(--band, #1d4537); padding: 16px; display: inline-flex; } .ds-band-ctl { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--band-seam, rgba(255,255,255,0.18)); border-radius: 4px; background: transparent; color: var(--band-ink, #fff); cursor: pointer; transition: background-color 0.15s ease; } .ds-band-ctl:hover { background: var(--band-raised, #275545); } .ds-band-ctl:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; }"
     },
     {
       "name": "Search Field",
@@ -936,7 +1035,7 @@
       "refersTo": "search-input",
       "description": "48px search on the band, with a magnifier and a / key hint.",
       "html": "<div class=\"ds-band\"><label class=\"ds-search\"><svg class=\"ds-search-ico\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></svg><input placeholder=\"Search flags by country name...\"><kbd class=\"ds-kbd\">/</kbd></label></div>",
-      "css": ".ds-band { background: var(--band, #23443a); padding: 16px; } .ds-search { position: relative; display: block; max-width: 420px; } .ds-search input { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); width: 100%; height: 48px; padding: 0 56px 0 44px; border: 1px solid transparent; border-radius: 4px; background: var(--plate, #fff); color: var(--ink, #1c2622); font-size: 1rem; box-sizing: border-box; } .ds-search input::placeholder { color: var(--ink-muted, #4d5c55); } .ds-search input:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; } .ds-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted, #4d5c55); } .ds-kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--seam-strong, #b4c2ba); border-radius: 4px; color: var(--ink-muted, #4d5c55); font-size: 0.8rem; font-weight: 600; font-family: var(--font, 'Fira Sans', system-ui, sans-serif); }"
+      "css": ".ds-band { background: var(--band, #1d4537); padding: 16px; } .ds-search { position: relative; display: block; max-width: 420px; } .ds-search input { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); width: 100%; height: 48px; padding: 0 56px 0 44px; border: 1px solid transparent; border-radius: 4px; background: var(--plate, #fff); color: var(--ink, #1c2622); font-size: 1rem; box-sizing: border-box; } .ds-search input::placeholder { color: var(--ink-muted, #4d5c55); } .ds-search input:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; } .ds-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted, #4d5c55); } .ds-kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--seam-strong, #b4c2ba); border-radius: 4px; color: var(--ink-muted, #4d5c55); font-size: 0.8rem; font-weight: 600; font-family: var(--font, 'Fira Sans', system-ui, sans-serif); }"
     },
     {
       "name": "Key Mark",
@@ -944,7 +1043,7 @@
       "refersTo": "key-mark",
       "description": "A mark in the key: colour swatch, one-stroke drawing, or a word. Rest, hover, active and disabled.",
       "html": "<div class=\"ds-key\"><button class=\"ds-mark\"><span class=\"ds-sw\" style=\"background:#d52b1e\"></span>Red</button><button class=\"ds-mark ds-on\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.9 6.3.6-4.8 4.3 1.4 6.3L12 16.9l-5.6 3.2 1.4-6.3L3 9.5l6.3-.6z\"/></g></svg>Star</button><button class=\"ds-mark\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"1\"/><path d=\"M9 5v14M2 12h20\"/></g></svg>Cross</button><button class=\"ds-mark\" disabled>Oceania</button></div>",
-      "css": ".ds-key { display: grid; grid-template-columns: repeat(2, 140px); gap: 8px; padding: 16px; background: var(--plate, #fff); } .ds-mark { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); min-height: 40px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 4px; background: var(--mark-bg, #e9efeb); color: var(--ink, #1c2622); font-size: 0.9rem; line-height: 1.2; text-align: left; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-mark svg { color: var(--mark-drawing, #4f6f60); flex-shrink: 0; } .ds-mark:not(:disabled):hover { background: var(--mark-hover, #dce6e0); } .ds-mark.ds-on, .ds-mark.ds-on:hover { background: var(--mark-active-bg, #23443a); color: var(--mark-active-ink, #fff); } .ds-mark.ds-on svg { color: currentColor; } .ds-mark:disabled { background: transparent; border-color: var(--seam, #d5ddd8); color: var(--ink-muted, #4d5c55); opacity: 0.55; cursor: not-allowed; } .ds-mark:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; } .ds-sw { width: 14px; height: 14px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16,32,26,0.28); flex-shrink: 0; }"
+      "css": ".ds-key { display: grid; grid-template-columns: repeat(2, 140px); gap: 8px; padding: 16px; background: var(--plate, #fff); } .ds-mark { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); min-height: 40px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 4px; background: var(--mark-bg, #e9efeb); color: var(--ink, #1c2622); font-size: 0.9rem; line-height: 1.2; text-align: left; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-mark svg { color: var(--mark-drawing, #2e7d5b); flex-shrink: 0; } .ds-mark:not(:disabled):hover { background: var(--mark-hover, #dce6e0); } .ds-mark.ds-on, .ds-mark.ds-on:hover { background: var(--mark-active-bg, #23443a); color: var(--mark-active-ink, #fff); } .ds-mark.ds-on svg { color: currentColor; } .ds-mark:disabled { background: transparent; border-color: var(--seam, #d5ddd8); color: var(--ink-muted, #4d5c55); opacity: 0.55; cursor: not-allowed; } .ds-mark:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; } .ds-sw { width: 14px; height: 14px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16,32,26,0.28); flex-shrink: 0; }"
     },
     {
       "name": "Active Filter Chip",
@@ -952,7 +1051,7 @@
       "refersTo": "active-filter-chip",
       "description": "Removable ticked mark shown under the search box on the band.",
       "html": "<div class=\"ds-band\"><button class=\"ds-chip\"><span class=\"ds-sw\" style=\"background:#d52b1e\"></span>Red<svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button> <button class=\"ds-chip\">Star<svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
-      "css": ".ds-band { background: var(--band, #23443a); padding: 16px; } .ds-chip { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); height: 36px; padding: 0 8px 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 4px; background: var(--band-muted, #c9dbd2); color: #10201a; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease; } .ds-chip svg { opacity: 0.7; } .ds-chip:hover { background: #fff; } .ds-chip:hover svg { opacity: 1; } .ds-chip:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; } .ds-sw { width: 12px; height: 12px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16,32,26,0.28); }"
+      "css": ".ds-band { background: var(--band, #1d4537); padding: 16px; } .ds-chip { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); height: 36px; padding: 0 8px 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 4px; background: var(--band-muted, #c9dbd2); color: #10201a; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease; } .ds-chip svg { opacity: 0.7; } .ds-chip:hover { background: #fff; } .ds-chip:hover svg { opacity: 1; } .ds-chip:focus-visible { outline: 2px solid var(--band-muted, #c9dbd2); outline-offset: 2px; } .ds-sw { width: 12px; height: 12px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16,32,26,0.28); }"
     },
     {
       "name": "Flag Cell with Field Marks",
@@ -960,7 +1059,7 @@
       "refersTo": "flag-cell-image",
       "description": "The plate's specimen: 3:2 recess, name, field marks (ticked in ink first, the flag's own in sage, max 4). The whole cell is the button.",
       "html": "<div class=\"ds-plate\"><article class=\"ds-cell\"><div class=\"ds-flag\"><svg viewBox=\"0 0 30 20\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\"><rect width=\"30\" height=\"10\" fill=\"#ef2b2d\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#009e49\"/><polygon points=\"15,6 16.2,9.4 19.8,9.4 16.9,11.5 18,15 15,12.9 12,15 13.1,11.5 10.2,9.4 13.8,9.4\" fill=\"#fcd116\"/></svg></div><h3>Burkina Faso</h3><ul class=\"ds-marks\"><li class=\"ds-match\">Red</li><li class=\"ds-match\">Star</li><li>Horizontal</li></ul><button class=\"ds-hit\" aria-label=\"Burkina Faso\"></button></article></div>",
-      "css": ".ds-plate { background: var(--ground, #f4f6f3); padding: 24px; } .ds-cell { position: relative; width: 200px; display: flex; flex-direction: column; gap: 4px; font-family: var(--font, 'Fira Sans', system-ui, sans-serif); } .ds-flag { aspect-ratio: 3 / 2; background: var(--recess, #eef2ef); border-radius: 4px; overflow: hidden; margin-bottom: 8px; transition: filter 0.2s ease; } .ds-cell h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--ink, #1c2622); } .ds-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mark-drawing, #4f6f60); } .ds-marks .ds-match { color: var(--ink, #1c2622); font-weight: 600; } .ds-hit { position: absolute; inset: -6px; border: 0; border-radius: 6px; background: none; cursor: pointer; } .ds-cell:hover h3 { color: var(--link, #2c6a52); } .ds-cell:hover .ds-flag { filter: brightness(0.96); } .ds-hit:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+      "css": ".ds-plate { background: var(--ground, #e4ede7); padding: 24px; } .ds-cell { position: relative; width: 200px; display: flex; flex-direction: column; gap: 4px; font-family: var(--font, 'Fira Sans', system-ui, sans-serif); } .ds-flag { aspect-ratio: 3 / 2; background: var(--recess, #d6e2da); border-radius: 4px; overflow: hidden; margin-bottom: 8px; transition: filter 0.2s ease; } .ds-cell h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--ink, #1c2622); } .ds-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mark-drawing, #2e7d5b); } .ds-marks .ds-match { color: var(--ink, #1c2622); font-weight: 600; } .ds-hit { position: absolute; inset: -6px; border: 0; border-radius: 6px; background: none; cursor: pointer; } .ds-cell:hover h3 { color: var(--link, #2c6a52); } .ds-cell:hover .ds-flag { filter: brightness(0.96); } .ds-hit:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
     },
     {
       "name": "Filled Button",
@@ -968,7 +1067,7 @@
       "refersTo": "button-filled",
       "description": "Primary action in modals and forms (Wikipedia, Submit).",
       "html": "<button class=\"ds-btn-filled\">Read on Wikipedia</button>",
-      "css": ".ds-btn-filled { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); min-height: 44px; padding: 8px 16px; border: 1px solid transparent; border-radius: 4px; background: var(--band, #23443a); color: var(--band-ink, #fff); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease; } .ds-btn-filled:hover { background: var(--band-raised, #2d5246); } .ds-btn-filled:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+      "css": ".ds-btn-filled { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); min-height: 44px; padding: 8px 16px; border: 1px solid transparent; border-radius: 4px; background: var(--band, #1d4537); color: var(--band-ink, #fff); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease; } .ds-btn-filled:hover { background: var(--band-raised, #275545); } .ds-btn-filled:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
     },
     {
       "name": "Outline Button",
@@ -984,7 +1083,7 @@
       "refersTo": "flag-tag",
       "description": "A flag's tags and search words in the species page's recess panel.",
       "html": "<div class=\"ds-recess\"><a class=\"ds-tag\" href=\"#\">Horizontal</a> <a class=\"ds-tag\" href=\"#\">Star</a></div>",
-      "css": ".ds-recess { background: var(--recess, #eef2ef); padding: 16px; border-radius: 4px; display: flex; gap: 8px; } .ds-tag { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; font-size: 0.85rem; color: var(--ink, #1c2622); text-decoration: none; background: var(--plate, #fff); border: 1px solid var(--seam, #d5ddd8); border-radius: 4px; } .ds-tag:hover { border-color: var(--seam-strong, #b4c2ba); background: var(--mark-bg, #e9efeb); } .ds-tag:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+      "css": ".ds-recess { background: var(--recess, #d6e2da); padding: 16px; border-radius: 4px; display: flex; gap: 8px; } .ds-tag { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; font-size: 0.85rem; color: var(--ink, #1c2622); text-decoration: none; background: var(--plate, #fff); border: 1px solid var(--seam, #d5ddd8); border-radius: 4px; } .ds-tag:hover { border-color: var(--seam-strong, #b4c2ba); background: var(--mark-bg, #e9efeb); } .ds-tag:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
     },
     {
       "name": "Results Bar",
@@ -992,12 +1091,12 @@
       "refersTo": "results-bar-show",
       "description": "Phone-only fixed bar: Show N flags and a labelled Reset.",
       "html": "<div class=\"ds-bar\"><button class=\"ds-show\">Show 76 flags</button><button class=\"ds-reset\">Reset</button></div>",
-      "css": ".ds-bar { display: flex; gap: 8px; padding: 12px 16px; background: var(--plate, #fff); border-top: 1px solid var(--seam, #d5ddd8); width: 358px; } .ds-show, .ds-reset { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); height: 48px; border-radius: 4px; font-weight: 600; cursor: pointer; } .ds-show { flex: 1; border: 0; background: var(--band, #23443a); color: var(--band-ink, #fff); font-variant-numeric: tabular-nums; } .ds-show:hover { background: var(--band-raised, #2d5246); } .ds-reset { padding: 0 16px; border: 1px solid var(--seam-strong, #b4c2ba); background: var(--plate, #fff); color: var(--ink, #1c2622); } .ds-reset:hover { background: var(--mark-bg, #e9efeb); } .ds-show:focus-visible, .ds-reset:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
+      "css": ".ds-bar { display: flex; gap: 8px; padding: 12px 16px; background: var(--plate, #fff); border-top: 1px solid var(--seam, #d5ddd8); width: 358px; } .ds-show, .ds-reset { font-family: var(--font, 'Fira Sans', system-ui, sans-serif); height: 48px; border-radius: 4px; font-weight: 600; cursor: pointer; } .ds-show { flex: 1; border: 0; background: var(--band, #1d4537); color: var(--band-ink, #fff); font-variant-numeric: tabular-nums; } .ds-show:hover { background: var(--band-raised, #275545); } .ds-reset { padding: 0 16px; border: 1px solid var(--seam-strong, #b4c2ba); background: var(--plate, #fff); color: var(--ink, #1c2622); } .ds-reset:hover { background: var(--mark-bg, #e9efeb); } .ds-show:focus-visible, .ds-reset:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
     }
   ],
   "narrative": {
     "northStar": "Field Guide Plates",
-    "overview": "Flagfilter reads like a modern field guide, not an antique one. A deep field-green band carries the shell; below it a key of marks sits beside a plate of specimens on cool coated white. The visitor ticks the marks they remember, the plate shrinks, and under every flag a short line of field marks says which of their marks it carries and what else to look for. The flag is the specimen and the only thing on the page allowed full colour; every interface colour is a green-grey from the same family, so nothing competes with a red, a gold or a blue that belongs to a country.\n\nThe density is a reference book's: many specimens per screen, uniform 3:2 cells, labels set small and tracked. Panels divide on hairline seams rather than shadows, corners are barely softened, and nothing is a pill. Light and dark are both first-class; dark keeps the band, darkens the ground to near-black green and inverts the active mark to pale sage on dark ink.\n\nThe world refuses the category's teal-card catalogue with pill chips and \"Learn more\" buttons, and equally refuses the costume of an old book: no cream paper, no book serif, no illustrated birds or ornament, no national motifs, no quiz feel.",
+    "overview": "Flagfilter reads like a modern field guide, not an antique one. A deep field-green band carries the shell; below it a key of marks lies as a white leaf beside a plate of specimens on pale sage, the way a field guide's plates are tinted. The visitor ticks the marks they remember, the plate shrinks, and under every flag a short line of field marks says which of their marks it carries and what else to look for. The flag is the specimen and the only thing on the page allowed full colour; every interface colour is a green-grey from the same family, so nothing competes with a red, a gold or a blue that belongs to a country.\n\nThe density is a reference book's: many specimens per screen, uniform 3:2 cells, labels set small and tracked. Panels divide on hairline seams rather than shadows, corners are barely softened, and nothing is a pill. Light and dark are both first-class; dark keeps the band, darkens the ground to near-black green and inverts the active mark to pale sage on dark ink.\n\nThe world refuses the category's teal-card catalogue with pill chips and \"Learn more\" buttons, and equally refuses the costume of an old book: no cream paper, no book serif, no illustrated birds or ornament, no national motifs, no quiz feel.",
     "keyCharacteristics": [
       "Field-green band shell; cool white plate and key below it.",
       "Flags are the only saturated colour; colour swatches are fixed flag-like hues.",
@@ -1029,7 +1128,7 @@
       },
       {
         "name": "The Seam Rule",
-        "body": "Panels and sections divide on hairline seams (1px, seam colour), never on shadows. If something does not float, it gets no shadow.",
+        "body": "Panels and sections divide on hairline seams (1px, seam colour), never on shadows. If something does not float or lift under the pointer, it gets no shadow.",
         "section": "elevation"
       },
       {

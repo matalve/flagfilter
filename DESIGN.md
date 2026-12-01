@@ -2,14 +2,15 @@
 name: Flagfilter
 description: Identify a flag the way a birder names a bird, by field marks compared on a plate.
 colors:
-  band: "#23443a"
-  band-raised: "#2d5246"
+  band: "#1d4537"
+  band-raised: "#275545"
+  binding: "#8fbfa5"
   band-ink: "#ffffff"
   band-muted: "#c9dbd2"
   band-seam: "rgba(255, 255, 255, 0.18)"
-  ground: "#f4f6f3"
+  ground: "#e4ede7"
   plate: "#ffffff"
-  recess: "#eef2ef"
+  recess: "#d6e2da"
   ink: "#1c2622"
   ink-muted: "#4d5c55"
   seam: "#d5ddd8"
@@ -18,7 +19,9 @@ colors:
   mark-hover: "#dce6e0"
   mark-active-bg: "#23443a"
   mark-active-ink: "#ffffff"
-  mark-drawing: "#4f6f60"
+  mark-drawing: "#2e7d5b"
+  mark-text: "#4a6b5b"
+  heading: "#1f5a45"
   link: "#2c6a52"
   link-hover: "#1d4a39"
   focus: "#3d7a62"
@@ -31,9 +34,10 @@ colors:
   band-ink-dark: "#f1f5f2"
   band-muted-dark: "#a9c2b5"
   band-seam-dark: "rgba(255, 255, 255, 0.16)"
-  ground-dark: "#0f1613"
-  plate-dark: "#17211c"
-  recess-dark: "#111a16"
+  ground-dark: "#13201a"
+  plate-dark: "#17241e"
+  recess-dark: "#0e1814"
+  binding-dark: "#3f6e58"
   ink-dark: "#e6ece8"
   ink-muted-dark: "#a7b6ae"
   seam-dark: "#2b3a33"
@@ -42,7 +46,9 @@ colors:
   mark-hover-dark: "#283830"
   mark-active-bg-dark: "#b9d3c5"
   mark-active-ink-dark: "#10201a"
-  mark-drawing-dark: "#9fbcae"
+  mark-drawing-dark: "#7fc7a2"
+  mark-text-dark: "#9fbcae"
+  heading-dark: "#8fd0ae"
   link-dark: "#8cc3a8"
   link-hover-dark: "#b4dbc7"
   focus-dark: "#8cc3a8"
@@ -198,7 +204,7 @@ components:
 
 **Creative North Star: "Field Guide Plates"**
 
-Flagfilter reads like a modern field guide, not an antique one. A deep field-green band carries the shell; below it a key of marks sits beside a plate of specimens on cool coated white. The visitor ticks the marks they remember, the plate shrinks, and under every flag a short line of field marks says which of their marks it carries and what else to look for. The flag is the specimen and the only thing on the page allowed full colour; every interface colour is a green-grey from the same family, so nothing competes with a red, a gold or a blue that belongs to a country.
+Flagfilter reads like a modern field guide, not an antique one. A deep field-green band carries the shell; below it a key of marks lies as a white leaf beside a plate of specimens on pale sage, the way a field guide's plates are tinted. The visitor ticks the marks they remember, the plate shrinks, and under every flag a short line of field marks says which of their marks it carries and what else to look for. The flag is the specimen and the only thing on the page allowed full colour; every interface colour is a green-grey from the same family, so nothing competes with a red, a gold or a blue that belongs to a country.
 
 The density is a reference book's: many specimens per screen, uniform 3:2 cells, labels set small and tracked. Panels divide on hairline seams rather than shadows, corners are barely softened, and nothing is a pill. Light and dark are both first-class; dark keeps the band, darkens the ground to near-black green and inverts the active mark to pale sage on dark ink.
 
@@ -226,7 +232,10 @@ A single green-grey family from deep field green to coated white, with sage for 
 - **Guide Green** (link / link-hover): text links, prose cross-links in the species page, the text-style utility buttons, and a flag name under hover.
 
 ### Neutral
-- **Coated Ground** (ground): the page behind the key and the plate.
+- **Plate Sage** (ground): the page behind the key and the plate, a pale sage like a tinted plate.
+- **Binding Rule** (binding): the 3px pale rule along the bottom of the band, like the binding edge of a cover.
+- **Key Heading Green** (heading): the key's section and group titles.
+- **Drawn Mark Green / Mark Text** (mark-drawing / mark-text): the stronger green for the one-stroke drawings, which are pictures; the quieter sage for field-mark words, which need text contrast on the plate.
 - **Plate White** (plate): the key panel, the search field, modals, menus, tags and the phone results bar.
 - **Recess** (recess): the leftover space in a 3:2 cell around a flag of another proportion, and inset panels such as the species page's marks panel.
 - **Ink** (ink) and **Muted Ink** (ink-muted): text, in two steps only.
@@ -280,14 +289,14 @@ The page is a band across the top and, below it, a key beside a plate.
 
 ## Elevation & Depth
 
-Flat. Depth is carried by tone (ground, plate, recess) and by 1px seams. Nothing at rest has a shadow. The one shadow belongs to what floats over the page: the language menu and the modals.
+Flat. Depth is carried by tone (ground, plate, recess) and by 1px seams. Nothing at rest has a shadow. Shadows belong to what floats over the page (the language menu, the modals) and to one state: a flag under the pointer lifts off the plate on the `lift` shadow (0 6px 16px).
 
 ### Shadow Vocabulary
 - **Float** (`box-shadow: 0 12px 32px rgba(18, 33, 27, 0.22)`; dark `0 12px 32px rgba(0, 0, 0, 0.55)`): the language menu and the modal panel, above a 62% green-black overlay (70% black in dark).
 - **Sample edge** (`box-shadow: 0 0 0 1px` seam or seam-strong): a 1px ring, not a shadow, that keeps white-edged flags from bleeding into the surface on language flags, family-mark flags and the modal flag.
 
 ### Named Rules
-**The Seam Rule.** Panels and sections divide on hairline seams (1px, seam colour), never on shadows. If something does not float, it gets no shadow.
+**The Seam Rule.** Panels and sections divide on hairline seams (1px, seam colour), never on shadows. If something does not float or lift under the pointer, it gets no shadow.
 
 ## Shapes
 
@@ -324,7 +333,7 @@ Removable chips under the search box, in the band: band-sage fill, dark chip ink
 The band is the only navigation: the wordmark doubles as a reset control, then language (a flag and a caret opening a floating menu of flags), help and theme, all as band tiles.
 
 ### Flag cell (signature)
-The plate's specimen. A 3:2 recess with the flag fitted whole by `contain`, 4px corners; the name below in Title; the field marks below that. The whole cell is the button: an invisible hit area laid 6px past the cell with a 6px radius opens the species page. On hover-capable devices the name turns guide green and the flag dims to 96% brightness.
+The plate's specimen. A 3:2 recess with the flag fitted whole by `contain`, 4px corners; the name below in Title; the field marks below that. The whole cell is the button: an invisible hit area laid 6px past the cell with a 6px radius opens the species page. The cell answers a pointer: on hover-capable devices the flag lifts 4px, scales to 1.02, takes the lift shadow and sharpens slightly (saturate 1.08, contrast 1.03) over 0.2s on an ease-out curve, and the name turns guide green; keyboard focus gives the same lift. A press sets it back down (1px, 0.99, no shadow, 0.08s). Key marks, chips and the results button give 1px under a press. Reduced motion removes every transform.
 
 ### Field marks (signature)
 The line of tracked capitals under each flag. Ticked marks come first, in ink at 600; then the flag's own unticked marks in mark sage at 500; four in all, except that a flag always keeps two of its own marks, so with three or more ticked the line runs longer rather than repeating the chips. With nothing ticked the line shows the flag's first four marks, so the next mark to look for is in front of the visitor.

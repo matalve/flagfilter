@@ -6,17 +6,21 @@
 :root {
     color-scheme: light;
     /* Shell */
-    --band: #23443a;
-    --band-raised: #2d5246;
+    --band: #1d4537;
+    --band-raised: #275545;
+    /* A pale rule under the band, like the binding edge of a cover. */
+    --binding: #8fbfa5;
     --band-ink: #ffffff;
     --band-muted: #c9dbd2;
     --band-seam: rgba(255, 255, 255, 0.18);
     /* Page and plates. The page background is a variable so the dark-mode class
        can live on <html> (set before first paint by the inline snippet in
        index.html) while the background itself still paints on body. See #143. */
-    --ground: #f4f6f3;
+    /* The plate: pale sage, as a field guide's plates are tinted. The key lies on
+       it as a white leaf. */
+    --ground: #e4ede7;
     --plate: #ffffff;
-    --recess: #eef2ef;
+    --recess: #d6e2da;
     --ink: #1c2622;
     --ink-muted: #4d5c55;
     --seam: #d5ddd8;
@@ -26,7 +30,12 @@
     --mark-hover: #dce6e0;
     --mark-active-bg: #23443a;
     --mark-active-ink: #ffffff;
-    --mark-drawing: #4f6f60;
+    /* Drawn marks are pictures, so they take the stronger field green; the
+       field-mark words need text contrast on the plate, so they take a quieter one. */
+    --mark-drawing: #2e7d5b;
+    --mark-text: #4a6b5b;
+    --heading: #1f5a45;
+    --lift: 0 6px 16px rgba(18, 52, 38, 0.18);
     --link: #2c6a52;
     --link-hover: #1d4a39;
     --focus: #3d7a62;
@@ -52,12 +61,13 @@
     color-scheme: dark;
     --band: #1e3a2f;
     --band-raised: #284a3d;
+    --binding: #3f6e58;
     --band-ink: #f1f5f2;
     --band-muted: #a9c2b5;
     --band-seam: rgba(255, 255, 255, 0.16);
-    --ground: #0f1613;
-    --plate: #17211c;
-    --recess: #111a16;
+    --ground: #13201a;
+    --plate: #17241e;
+    --recess: #0e1814;
     --ink: #e6ece8;
     --ink-muted: #a7b6ae;
     --seam: #2b3a33;
@@ -66,7 +76,10 @@
     --mark-hover: #283830;
     --mark-active-bg: #b9d3c5;
     --mark-active-ink: #10201a;
-    --mark-drawing: #9fbcae;
+    --mark-drawing: #7fc7a2;
+    --mark-text: #9fbcae;
+    --heading: #8fd0ae;
+    --lift: 0 6px 16px rgba(0, 0, 0, 0.5);
     --link: #8cc3a8;
     --link-hover: #b4dbc7;
     --focus: #8cc3a8;
@@ -191,6 +204,7 @@ header :focus-visible {
 header {
     background: var(--band);
     color: var(--band-ink);
+    border-bottom: 3px solid var(--binding);
     position: relative;
     /* Not `hidden`: the language menu drops out of the band. See #194. */
     overflow: visible;
@@ -596,6 +610,7 @@ main {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--heading);
 }
 
 .filter-icon {
@@ -629,7 +644,7 @@ main {
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--heading);
 }
 
 /* 120px, not more: `auto-fill` with `1fr` balloons the survivors just below every
@@ -833,7 +848,6 @@ main {
     background-color: var(--recess);
     border-radius: var(--r-1);
     margin-bottom: var(--s-2);
-    transition: filter 0.2s ease;
 }
 
 .flag-card h3 {
@@ -857,7 +871,7 @@ main {
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--mark-drawing);
+    color: var(--mark-text);
 }
 
 /* The marks the visitor ticked, pointed at first and in ink. */
@@ -879,15 +893,42 @@ main {
     cursor: pointer;
 }
 
+/* The cell answers a pointer: the flag lifts off the plate and sharpens, the
+   name takes the link green. A press sets it back down. */
+.flag-card img {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
 @media (hover: hover) {
+    .flag-card:hover img {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: var(--lift);
+        filter: saturate(1.08) contrast(1.03);
+    }
+
     .flag-card:hover h3 {
         color: var(--link);
     }
-
-    .flag-card:hover img {
-        filter: brightness(0.96);
-    }
 }
+
+.flag-card:has(.learn-more-btn:focus-visible) img {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--lift);
+}
+
+.flag-card:active img {
+    transform: translateY(-1px) scale(0.99);
+    box-shadow: none;
+    transition-duration: 0.08s;
+}
+
+/* A mark in the key gives under a press. */
+.filter-btn:not(:disabled):active,
+.active-filter-chip:active,
+.results-bar-show:not(:disabled):active {
+    transform: translateY(1px);
+}
+
 
 .no-results,
 .error {
@@ -1605,6 +1646,15 @@ main {
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
+    }
+
+    .flag-card:hover img,
+    .flag-card:active img,
+    .flag-card:has(.learn-more-btn:focus-visible) img,
+    .filter-btn:not(:disabled):active,
+    .active-filter-chip:active,
+    .results-bar-show:not(:disabled):active {
+        transform: none;
     }
 
     .report-form-status.pending .report-status-primary::before {
