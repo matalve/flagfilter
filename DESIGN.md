@@ -347,6 +347,9 @@ The species page and the help page: plate white, seam edge, 6px, float shadow, 3
 ### Not-found page
 404.html repeats the core tokens inline (band, ground, plate, ink, seam, link) and follows the system preference for dark. It is a band with the wordmark over a single 6px plate holding both languages, split by a seam.
 
+### Mark and share image
+The mark is a two-colour flag on a pole, drawn in white on field green with the pale binding rule along the bottom edge: the key's one-stroke flag drawing made solid enough to hold at 16px. Three hand-tuned SVG sources, all pixel-aligned at their size: `icon-c.svg` (16px, 1px stroke), a 32px variant (2px stroke) and a 64-unit variant for 180px and up. The favicons, `apple-touch-icon.png` (square, iOS rounds it) and the Android icons are rendered from them; `safari-pinned-tab.svg` is the black silhouette. `opengraph.png` (1200x627) shows the band beside a plate of six real flags matching Red + Star, with their real field marks and count. Every raster embeds its origin (`impeccable embed-prompt --read <file>`).
+
 ## Do's and Don'ts
 
 ### Do:
