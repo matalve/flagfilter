@@ -17,7 +17,10 @@ Flagfilter is a Cloudflare Pages app for exploring, searching, and filtering nat
 
 ## Main features
 
-- Search by country name, tag, or alternate name (`burma`, `usa`, `cote divoire`); a tag can also
+- Search by country name, tag, continent, or alternate name (`burma`, `usa`, `cote divoire`); a
+  continent typed in the box (`europe`, `europa`) gives the same flags as its filter button, and
+  narrows other words (`red europe`). It matches as a whole word, so `north` still means North
+  Korea and not every flag in North America. A tag can also
   be typed as its button reads in the UI language (`estrella` in Spanish). Several words narrow
   the list even when they are separate tags: `blue star` finds the blue flags with a star, while a
   phrase that matches as typed stays one phrase (`south africa` does not also find South Sudan)

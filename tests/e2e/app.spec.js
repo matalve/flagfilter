@@ -2161,7 +2161,7 @@ test.describe('Help and search wording', () => {
     await expect(help.locator('h3')).toHaveText(['Search', 'Filter', 'Flag order', 'Links and shortcuts']);
     const searchItems = help.locator('section').first().locator('.help-list li');
     await expect(searchItems).toHaveCount(3);
-    await expect(searchItems.nth(2)).toContainText('color, symbol or pattern');
+    await expect(searchItems.nth(2)).toContainText('color, symbol, pattern or continent');
     await expect(help.locator('section').nth(1).locator('.help-list li')).toHaveCount(3);
     await expect(help.locator('section').nth(3).locator('.help-list li')).toHaveCount(2);
   });
@@ -2175,5 +2175,63 @@ test.describe('Help and search wording', () => {
     await gotoApp(page, 'es');
     await expect(input).toHaveAttribute('placeholder', 'Buscar por país...');
     await expect(input).toHaveAccessibleName('Buscar banderas por país, color o símbolo');
+  });
+});
+
+test.describe('Typing a continent', () => {
+  // The same words as a ?q= link, which turns the continent into its filter.
+  async function countViaLink(page, language, query) {
+    await gotoApp(page, language, query);
+    return page.locator('.flag-card').count();
+  }
+
+  async function countViaBox(page, language, text) {
+    await gotoApp(page, language);
+    await page.locator('#searchInput').fill(text);
+    await expect(page.locator('#searchInput')).toHaveValue(text);
+    // The grid filters after the search debounce; read the count only once two
+    // reads, longer apart than the debounce, agree and it is no longer the full list.
+    let previous = -1;
+    await expect.poll(async () => {
+      const current = await page.locator('.flag-card').count();
+      const settled = current === previous && current < 254;
+      previous = current;
+      await page.waitForTimeout(350);
+      return settled;
+    }, { timeout: 8000 }).toBe(true);
+    return page.locator('.flag-card').count();
+  }
+
+  for (const [language, words] of [
+    ['en', ['africa', 'asia', 'europe', 'oceania', 'north america', 'south america']],
+    ['es', ['áfrica', 'europa', 'américa del norte', 'america del sur']]
+  ]) {
+    test(`the box gives what the continent's filter gives (${language})`, async ({ page }) => {
+      for (const words_ of words) {
+        const viaLink = await countViaLink(page, language, words_);
+        const viaBox = await countViaBox(page, language, words_);
+        expect(viaBox, `${language} "${words_}"`).toBe(viaLink);
+        expect(viaLink, `${language} "${words_}" filters to a continent`).toBeGreaterThan(10);
+      }
+    });
+  }
+
+  test('a continent narrows other words, in either language', async ({ page }) => {
+    const viaLink = await countViaLink(page, 'en', 'red europe');
+    expect(await countViaBox(page, 'en', 'red europe')).toBe(viaLink);
+    // The English name also works on the Spanish page.
+    expect(await countViaBox(page, 'es', 'europe')).toBe(await countViaLink(page, 'es', 'europa'));
+  });
+
+  test('a part of a name is still a part of a name', async ({ page }) => {
+    // "north" must not turn into every flag in North America.
+    await countViaBox(page, 'en', 'north');
+    const names = await page.locator('.flag-card h3').allTextContents();
+    expect(names.length).toBeLessThan(10);
+    names.forEach((name) => expect(name.toLowerCase()).toContain('north'));
+
+    // And a country that holds a continent's name is still just that country.
+    await countViaBox(page, 'en', 'south africa');
+    await expect(page.locator('.flag-card h3')).toHaveText(['South Africa']);
   });
 });
