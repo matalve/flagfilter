@@ -15,7 +15,9 @@ import { resetAllFilters } from './filters.js';
 
 // tag -> i18n key of its button label, for the values a flag carries in tags.
 // Continent is left out: it is not a tag, and a continent name in the haystack
-// would make "africa" match every African flag by substring.
+// would make "north" match every flag in North America as well as North Korea.
+// The search box matches a continent as a whole word instead; see searchFlags
+// in filters.js.
 const TAG_LABEL_KEYS = new Map(FILTER_GROUPS
     .filter((group) => group.field !== 'continent')
     .flatMap((group) => group.values.map((value) => [value, `${group.key}_${value}`])));

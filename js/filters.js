@@ -95,6 +95,22 @@ export function createEmptyFilters() {
     return Object.fromEntries(FILTER_GROUPS.map((group) => [group.key, new Set()]));
 }
 
+// The continent names, normalized, in the page language and in English, each
+// pointing at the continent value it stands for ("europa" and "europe" both).
+function continentLabelMap() {
+    const group = FILTER_GROUPS.find((candidate) => candidate.key === 'continent');
+    const labels = new Map();
+    group.values.forEach((value) => {
+        [state.fallbackUiTranslations, state.uiTranslations].forEach((catalog) => {
+            const label = catalog[`continent_${value}`];
+            if (hasTextValue(label)) {
+                labels.set(normalizeQueryValue(label), value);
+            }
+        });
+    });
+    return labels;
+}
+
 // The search box matches the whole text as a phrase first, so a name like
 // "south africa" finds that country and not also South Sudan, whose tags happen
 // to hold "africa". Only when the phrase finds nothing does every word have to
@@ -110,8 +126,38 @@ function searchFlags(flags, search) {
         return [];
     }
 
+    const continents = continentLabelMap();
     const phraseMatches = flags.filter((flag) => flag.searchText.includes(phrase));
-    if (phraseMatches.length > 0 || !phrase.includes(' ')) {
+
+    // A continent typed on its own gives that continent, as its button does, and
+    // keeps any flag whose name or tags hold the word ("africa" also finds the
+    // Pan-African flags and "South Africa"). It is matched as a whole word, never
+    // as a substring: "north" must still find North Korea and not every flag in
+    // North America. See the note on the haystack in flags.js.
+    if (continents.has(phrase)) {
+        const inContinent = flags.filter((flag) => flag.continent === continents.get(phrase));
+        const wanted = new Set([...inContinent, ...phraseMatches]);
+        return flags.filter((flag) => wanted.has(flag));
+    }
+
+    if (phraseMatches.length > 0) {
+        return phraseMatches;
+    }
+
+    // A continent among other words narrows to that continent: "red europe".
+    const padded = ` ${phrase} `;
+    const longestFirst = [...continents].sort((a, b) => b[0].length - a[0].length);
+    for (const [label, value] of longestFirst) {
+        if (padded.includes(` ${label} `)) {
+            const rest = padded.replace(` ${label} `, ' ').trim();
+            const restWords = rest === '' ? [] : rest.split(' ');
+            return flags.filter((flag) => (
+                flag.continent === value && restWords.every((word) => flag.searchText.includes(word))
+            ));
+        }
+    }
+
+    if (!phrase.includes(' ')) {
         return phraseMatches;
     }
 
