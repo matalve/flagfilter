@@ -1,6 +1,7 @@
 // The help half of the info modal: how search, filters, flag order and links
-// work. Built as DOM nodes rather than HTML strings, so translations stay plain
-// text. See #41.
+// work. Each section is a heading, a line to open it, and a short list, so it
+// can be scanned rather than read start to finish. Built as DOM nodes rather
+// than HTML strings, so translations stay plain text. See #41.
 import { FILTER_GROUPS } from './filter-config.js';
 import { t } from './translate.js';
 
@@ -21,6 +22,13 @@ function element(tag, text) {
     if (text !== undefined) {
         node.textContent = text;
     }
+    return node;
+}
+
+function list(...textKeys) {
+    const node = element('ul');
+    node.className = 'help-list';
+    textKeys.forEach((key) => node.append(element('li', t(key))));
     return node;
 }
 
@@ -53,15 +61,21 @@ export function buildHelpContent() {
     const help = element('div');
     help.className = 'help-content';
     help.append(
-        section('help_search_heading', element('p', t('help_search_text'))),
+        section(
+            'help_search_heading',
+            element('p', t('help_search_intro')),
+            list('help_search_item_name', 'help_search_item_alias', 'help_search_item_mark'),
+            element('p', t('help_search_narrow'))
+        ),
         section(
             'help_filter_heading',
-            element('p', t('help_filter_text')),
+            element('p', t('help_filter_intro')),
+            list('help_filter_item_all', 'help_filter_item_grey', 'help_filter_item_tags'),
             element('p', t('help_examples_label')),
             examples
         ),
         section('help_order_heading', element('p', t('help_order_text'))),
-        section('help_share_heading', element('p', t('help_share_text')))
+        section('help_share_heading', list('help_share_item_link', 'help_share_item_key'))
     );
     return help;
 }

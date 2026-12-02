@@ -108,6 +108,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
+<a class="skip-link" href="#flagGrid">Skip to the flags</a>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="sprite">
   <symbol id="i-chevron-down" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol>
   <symbol id="i-chevron-up" viewBox="0 0 512 512"><path d="M278.6 105.4c-12.5-12.5-32.8-12.5-45.3 0l-192 192c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L256 173.3l169.4 169.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-192-192z"/></symbol>
@@ -180,8 +181,8 @@
             <div class="search-container">
                 <div class="search-input-shell">
                     <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
-                    <label for="searchInput" class="sr-only">Search flags by country name</label>
-                    <input type="text" id="searchInput" placeholder="Search flags by country name..." aria-label="Search flags by country name">
+                    <label for="searchInput" class="sr-only">Search flags by country name, color or symbol</label>
+                    <input type="text" id="searchInput" placeholder="Search by country name..." aria-label="Search flags by country name, color or symbol">
                     <span class="search-shortcut" aria-hidden="true">/</span>
                 </div>
                 <span id="flagCounter" class="flag-counter" role="status" aria-live="polite" aria-atomic="true">0 flags</span>
@@ -260,7 +261,7 @@
                     </div>
 
                     <div class="compact-filter-group">
-                        <h3>Motive</h3>
+                        <h3>Motif</h3>
                         <div class="motive-filters">
                             <button class="filter-btn" data-motive="building">Building</button>
                             <button class="filter-btn" data-motive="weapon">Weapon</button>
@@ -332,7 +333,7 @@
             </div>
         </div>
 
-        <div id="flagGrid" class="flag-grid">
+        <div id="flagGrid" class="flag-grid" tabindex="-1">
             <!-- Flags will be dynamically inserted here -->
         </div>
         </main>

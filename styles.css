@@ -132,6 +132,32 @@ body {
     line-height: 1.5;
 }
 
+/* The first stop for a keyboard: past the band and the key to the plate. Out of
+   sight until focused, then a tile at the top left over the band. */
+.skip-link {
+    position: absolute;
+    top: var(--s-2);
+    left: var(--s-2);
+    z-index: 50;
+    padding: var(--s-2) var(--s-4);
+    border-radius: var(--r-1);
+    background: var(--plate);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+    transform: none;
+}
+
+/* The plate takes focus from the skip link only so the next Tab lands on the
+   first flag; it draws no ring of its own. */
+.flag-grid:focus {
+    outline: none;
+}
+
 ::selection {
     background: #c9dbd2;
     color: #10201a;
@@ -939,6 +965,9 @@ main {
 }
 
 .no-results {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
     color: var(--ink-muted);
     font-size: 1.05rem;
 }
@@ -1090,6 +1119,9 @@ main {
     color: var(--ink);
     background: var(--plate);
     border: 1px solid var(--seam);
+    /* A ring of the panel's own colour, so scrolled text slips under it cleanly
+       instead of being cut mid-word beside the tile. */
+    box-shadow: 0 0 0 8px var(--plate);
 }
 
 .close-btn:hover {
@@ -1322,6 +1354,20 @@ main {
 
 .info-content .help-content section:first-child h3 {
     margin-top: 0;
+}
+
+/* Short lists the eye can run down: one point to a line, a plain marker, no
+   boxes. The marker takes the key's green so it reads as part of the guide. */
+.help-list {
+    margin: 0 0 var(--s-3);
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--s-1);
+    max-width: 68ch;
+}
+
+.help-list li::marker {
+    color: var(--mark-drawing);
 }
 
 .about-content {

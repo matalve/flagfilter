@@ -336,13 +336,19 @@ The band is the only navigation: the wordmark doubles as a reset control, then l
 The plate's specimen. A 3:2 recess with the flag fitted whole by `contain`, 4px corners; the name below in Title; the field marks below that. The whole cell is the button: an invisible hit area laid 6px past the cell with a 6px radius opens the species page. The cell answers a pointer: on hover-capable devices the flag lifts 4px, scales to 1.02, takes the lift shadow and sharpens slightly (saturate 1.08, contrast 1.03) over 0.2s on an ease-out curve, and the name turns guide green; keyboard focus gives the same lift. A press sets it back down (1px, 0.99, no shadow, 0.08s). Key marks, chips and the results button give 1px under a press. Reduced motion removes every transform.
 
 ### Field marks (signature)
-The line of marks under each flag, in sentence case at 0.8rem. Ticked marks come first, in ink at 500; then the flag's own unticked marks in mark sage at 400; four in all, except that a flag always keeps two of its own marks, so with three or more ticked the line runs longer rather than repeating the chips. With nothing ticked the line shows the flag's first four marks, so the next mark to look for is in front of the visitor.
+The line of marks under each flag, in sentence case at 0.8rem. Ticked patterns, symbols and other marks come first, in ink at 500 (ticked colours and continents are left out: the image shows the colours, and a continent is not on the flag); then the flag's own unticked marks in mark sage at 400; four in all, except that a flag always keeps two of its own marks, so with three or more ticked the line runs longer rather than repeating the chips. With nothing ticked the line shows the flag's first four marks, so the next mark to look for is in front of the visitor.
+
+### Empty plate
+When nothing matches, the plate shows a dashed recess with the no-results line and an outline Reset under it, so the way back sits where the visitor is looking; Reset returns focus to the search box.
+
+### Skip link
+The first Tab stop is "Skip to the flags": off screen until focused, then a plate-white tile at the top left over the band. It moves focus to the plate so the next Tab lands on the first flag.
 
 ### Results bar (phone)
 Fixed to the bottom at 600px and below, on plate white over a seam: a full-width "Show N flags" button in band green with tabular figures, and a labelled outline Reset when filters are active. Disabled (no results) it falls back to mark ground and muted ink.
 
 ### Modals
-The species page and the help page: plate white, seam edge, 6px, float shadow, 32px padding (24px at 768px and below), 760px wide (640px for help). A 44px close tile sticks to the top of the scrolling panel. The modal flag sits up to 420px wide with a 1px seam ring. Tags and search words sit in a recess panel as 32px plate-white tags.
+The species page and the help page: plate white, seam edge, 6px, float shadow, 32px padding (24px at 768px and below), 760px wide (640px for help). A 44px close tile sticks to the top of the scrolling panel. The owner likes it anchored there and wants the reading area kept as wide as possible, so there is no header row and no reserved gutter beside the text; the tile carries a ring of the panel's colour so scrolled text is not cut beside it. The modal flag sits up to 420px wide with a 1px seam ring. Tags and search words sit in a recess panel as 32px plate-white tags.
 
 ### Not-found page
 404.html repeats the core tokens inline (band, ground, plate, ink, seam, link) and follows the system preference for dark. It is a band with the wordmark over a single 6px plate holding both languages, split by a seam.
