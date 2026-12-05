@@ -1073,8 +1073,8 @@
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action (the affiliate Shop link, Cancel).",
-      "html": "<button class=\"ds-btn-outline\">Shop flags</button>",
+      "description": "Secondary action (Cancel).",
+      "html": "<button class=\"ds-btn-outline\">Cancel</button>",
       "css": ".ds-btn-outline { font-family: var(--font, 'Libre Franklin', system-ui, sans-serif); min-height: 44px; padding: 8px 16px; border: 1px solid var(--seam-strong, #b4c2ba); border-radius: 4px; background: transparent; color: var(--ink, #1c2622); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; } .ds-btn-outline:hover { background: var(--mark-bg, #e9efeb); } .ds-btn-outline:focus-visible { outline: 2px solid var(--focus, #3d7a62); outline-offset: 2px; }"
     },
     {

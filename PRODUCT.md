@@ -39,7 +39,7 @@ answer is right.
 - Filter groups (defined in `js/filter-config.js`): color, continent, pattern, symbol,
   motive, people or clothing, ideology, text. Greyed-out buttons would yield no flags.
 - Flag detail modal: symbolism, fun facts, related-flag links, the flag's tags and
-  search words, an Amazon shop link, and an issue-report form (Telegram / GitHub).
+  search words, and an issue-report form (Telegram / GitHub).
 - The URL carries search and filters (`?q=`, `?lang=`), so a copied link reopens the
   same view in any language.
 - Grid sorted alphabetically by localized name; order changes with language.
@@ -57,9 +57,8 @@ answer is right.
 ## Brand Commitments
 
 - Name: **Flagfilter**.
-- **Revenue stays discreet.** Amazon Associates links (and any donation option) may
-  exist but must never take over or interrupt identifying a flag. Affiliate links keep
-  their `rel` attributes and localized disclosure.
+- **Revenue stays discreet.** A donation option may exist but must never take over or
+  interrupt identifying a flag.
 - **No tracking beyond Cloudflare Web Analytics.** No cookie banners, no third-party
   trackers.
 

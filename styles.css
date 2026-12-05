@@ -1182,14 +1182,7 @@ main {
     margin-top: var(--s-4);
 }
 
-.affiliate-disclosure {
-    margin-top: var(--s-2);
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-}
-
-/* One geometry for both actions; they differ only in fill. Wikipedia is the
-   primary, the affiliate Shop link secondary. See #210. */
+/* One geometry for modal buttons; they differ only in fill. See #210. */
 .modal-btn {
     display: inline-flex;
     align-items: center;

@@ -14,8 +14,8 @@ Visitor mode: Operate.
 Audience and job: identifiers on a phone who remember a flag vaguely; enthusiasts at a
 desk who compare and read. Task: describe → narrow → identify, and trust the answer.
 
-Constraints: behaviour, filter logic, ?q= URLs, i18n keys, flagcdn images, affiliate
-rel/disclosure, inline SVG sprite and CSP rules stay. A new font origin goes into the CSP
+Constraints: behaviour, filter logic, ?q= URLs, i18n keys, flagcdn images,
+inline SVG sprite and CSP rules stay. A new font origin goes into the CSP
 in the same PR. Anti-goals: cream paper, book-serif costume, illustrated birds or
 ornament, mascots, colours that compete with flags, national motifs, quiz feel.
 
