@@ -36,10 +36,6 @@ function flagGrid() {
     return document.getElementById('flagGrid');
 }
 
-export function getBaseFlagInfoByCode(code) {
-    return state.baseFlagInfo.find((info) => info.shortname === code);
-}
-
 function localizeFlagInfo(info) {
     if (state.currentLanguage === 'en') {
         return { ...info };

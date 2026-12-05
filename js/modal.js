@@ -4,12 +4,9 @@
 import { state } from './state.js';
 import { getFlagImageDimensions } from './util.js';
 import { t } from './translate.js';
-import { getBaseFlagInfoByCode } from './flags.js';
 import { applyQueryAsFilterState, queryMatchesAnyFilter } from './filters.js';
 import { FILTER_GROUPS, flagHasValue } from './filter-config.js';
 import { createReportForm } from './report.js';
-
-const AMAZON_ASSOCIATE_TAG = 'flagfilter-20';
 
 function getFocusableElements(container) {
     return Array.from(container.querySelectorAll(
@@ -133,12 +130,6 @@ export function showFlagInfoModal(flag) {
     const processedSymbolism = processHtmlContent(flag.info.symbolism || t('no_information_available'));
     const processedFunfacts = processHtmlContent(flag.info.funfacts || t('no_fun_facts_available'));
 
-    // Amazon affiliate search link — uses the English base name (so the query works
-    // in any UI language) with parenthetical aliases stripped. See #126.
-    const baseInfo = getBaseFlagInfoByCode(flag.code);
-    const englishName = (baseInfo?.name || flag.name).replace(/\s*\(.*?\)\s*/g, ' ').trim();
-    const shopUrl = `https://www.amazon.com/s?k=${encodeURIComponent(englishName + ' flag')}&tag=${AMAZON_ASSOCIATE_TAG}`;
-
     // Add flag information
     flagInfo.innerHTML = `
         <h2 id="flagModalTitle">${flag.name}</h2>
@@ -147,9 +138,7 @@ export function showFlagInfoModal(flag) {
         <p><strong>${t('fun_facts_label')}:</strong> ${processedFunfacts}</p>
         <div class="modal-actions">
             <a href="${flag.info.wikipedialink}" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn--filled wiki-link">${t('read_more_wikipedia')}</a>
-            <a href="${shopUrl}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="modal-btn modal-btn--outline shop-link">${t('shop_flag', { name: flag.name })}</a>
         </div>
-        <p class="affiliate-disclosure">${t('amazon_disclosure')}</p>
         <div class="modal-utility">
             <button type="button" class="modal-text-btn flag-tags-btn" aria-expanded="false" aria-controls="flagTagsPanel">${t('flag_tags_toggle')}<svg class="icon modal-text-btn-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
             <button type="button" class="modal-text-btn report-issue-btn" aria-expanded="false" aria-controls="reportFormPanel">${t('report_issue')}</button>
