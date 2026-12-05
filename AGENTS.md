@@ -8,9 +8,6 @@ This file documents how AI coding assistants should work in this repository.
 - Static frontend files live in the repository root.
 - API endpoint lives in `functions/api/report-issue.js`.
 - GitHub communication for this project should be written in English.
-- The flag detail modal contains Amazon Associates shop links (tag `flagfilter-20`).
-  Affiliate links must keep `rel="noopener noreferrer sponsored nofollow"` and the
-  localized disclosure line next to them.
 - `flag-baseline/` holds 40px copies of every flag, used only to detect that flagcdn
   changed an image. Never reference them from the page and never edit them by hand —
   they are meaningful precisely because they record what upstream served the last time

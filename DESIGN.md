@@ -310,7 +310,7 @@ Barely softened rectangles. Two radii only: 4px on every control (buttons, marks
 Quiet, rectangular, one geometry with two fills.
 - **Shape:** 4px corners, 44px minimum height in modals and forms.
 - **Filled (primary):** field green with white ink (Wikipedia, Submit, Close after sending); hover raises to band-raised. In dark mode the fill is the pale active-mark pair.
-- **Outline (secondary):** transparent with a strong-seam edge and ink text (the affiliate Shop link, Cancel); hover washes in mark ground.
+- **Outline (secondary):** transparent with a strong-seam edge and ink text (Cancel); hover washes in mark ground.
 - **Text button:** guide-green words at 0.875rem/500, underline on hover, for the species page's utility row.
 - **Band controls:** 40px square tiles with a translucent white seam, transparent until hover.
 

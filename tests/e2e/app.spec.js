@@ -1431,44 +1431,10 @@ test.describe('Flagfilter UI flows', () => {
     await expect(groupHeading).toBeVisible();
   });
 
-  test('flag modal has an Amazon affiliate shop link with disclosure', async ({ page }) => {
+  test('modal has the Wikipedia button and report issue sits below it', async ({ page }) => {
     await openFlagModalBySearch(page, 'sweden');
-    const shop = page.locator('.shop-link');
-    await expect(shop).toHaveAttribute('href', 'https://www.amazon.com/s?k=Sweden%20flag&tag=flagfilter-20');
-    await expect(shop).toHaveAttribute('rel', /sponsored/);
-    await expect(page.locator('.affiliate-disclosure')).toContainText('Amazon Associate');
-  });
-
-  test('shop link uses the English flag name even in the Spanish UI', async ({ page }) => {
-    await gotoApp(page, 'es');
-    await openFlagModalBySearch(page, 'sweden');
-    const shop = page.locator('.shop-link');
-    await expect(shop).toHaveAttribute('href', /k=Sweden%20flag&tag=flagfilter-20/); // English search query
-    await expect(shop).toContainText('Suecia'); // Spanish label
-  });
-
-  test('shop link strips parenthetical aliases from the search query', async ({ page }) => {
-    await openFlagModalBySearch(page, 'timor-leste');
-    await expect(page.locator('.shop-link'))
-      .toHaveAttribute('href', 'https://www.amazon.com/s?k=Timor-Leste%20flag&tag=flagfilter-20');
-  });
-
-  test('modal link buttons share one geometry and report issue sits below them', async ({ page }) => {
-    await openFlagModalBySearch(page, 'sweden');
-    const metrics = (el) => {
-      const s = getComputedStyle(el);
-      return {
-        height: el.getBoundingClientRect().height,
-        padding: s.padding,
-        radius: s.borderRadius,
-        font: `${s.fontSize} ${s.fontWeight}`,
-        underline: s.borderBottomStyle === 'dashed'
-      };
-    };
-    const wiki = await page.locator('.wiki-link').evaluate(metrics);
-    const shop = await page.locator('.shop-link').evaluate(metrics);
-    expect(shop).toEqual(wiki);
-    expect(wiki.underline).toBe(false);
+    await expect(page.locator('.modal-actions a')).toHaveCount(1);
+    await expect(page.locator('.modal-actions .wiki-link')).toBeVisible();
     await expect(page.locator('.modal-utility .report-issue-btn')).toBeVisible();
   });
 
