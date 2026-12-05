@@ -36,6 +36,13 @@ function flagGrid() {
     return document.getElementById('flagGrid');
 }
 
+// Unused here. A js/modal.js cached from before the shop link was removed still
+// imports it, and a missing export stops the app from booting (see _headers).
+// Safe to delete once that deploy is more than a day old. See #254.
+export function getBaseFlagInfoByCode(code) {
+    return state.baseFlagInfo.find((info) => info.shortname === code);
+}
+
 function localizeFlagInfo(info) {
     if (state.currentLanguage === 'en') {
         return { ...info };
